@@ -126,7 +126,7 @@ Route::get('/statistik-kependudukan', function (\Illuminate\Http\Request $reques
     // Load categories from DB, fallback to defaults if table is empty
     $dbKategori = \App\Models\KategoriStatistik::orderBy('order')->get();
     if ($dbKategori->isNotEmpty()) {
-        $allKategori = $dbKategori->mapWithKeys(fn($k) => [$k->slug => ['label' => $k->nama, 'icon' => 'fa-chart-bar']]);
+        $allKategori = $dbKategori->mapWithKeys(fn($k) => [$k->slug => ['label' => $k->nama, 'sumber' => $k->sumber, 'icon' => 'fa-chart-bar']]);
     } else {
         $allKategori = collect([
             'penduduk' => ['label' => 'Penduduk', 'icon' => 'fa-users'],
@@ -142,7 +142,7 @@ Route::get('/statistik-kependudukan', function (\Illuminate\Http\Request $reques
         ]);
     }
 
-    $pageTitle = "Statistik Kependudukan Desa Sempan, {$currentTahun}";
+    $pageTitle = "Statistik Desa Sempan, {$currentTahun}";
 
     return view('statistik-kependudukan', compact('allData', 'availableYears', 'currentTahun', 'pageTitle', 'allKategori'));
 })->name('statistik.kependudukan');
@@ -171,10 +171,13 @@ Route::get('/statistik-kependudukan/export-category/{year}/{category}', function
 
     $kategoriModel = \App\Models\KategoriStatistik::where('slug', $category)->first();
     $kategoriNama = $kategoriModel ? $kategoriModel->nama : ucfirst(str_replace('_', ' ', $category));
-
     $fileName = "Statistik_{$kategoriNama}_Desa_Sempan_{$year}.xlsx";
 
-    return Excel::download(new \App\Exports\StatistikKategoriSheet((int)$year, $category, $kategoriNama), $fileName);
+    $safeFileName = preg_replace('/[\\\\\\/]/', '_', $fileName);
+    return Excel::download(
+        new \App\Exports\StatistikKategoriSheet((int) $year, $category, $kategoriNama),
+        $safeFileName
+    );
 })->name('statistik.export.kategori');
 
 Route::get('/statistik-kependudukan/download/{year}/{category}', function ($year, $category) {

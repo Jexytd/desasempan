@@ -43,6 +43,10 @@ class KategoriStatistikResource extends Resource
                     ->required()
                     ->unique(ignoreRecord: true)
                     ->maxLength(255),
+                TextInput::make('sumber')
+                    ->label('Sumber Data')
+                    ->placeholder('Contoh: Profil Desa Sempan Tahun 2025')
+                    ->maxLength(255),
                 TextInput::make('order')
                     ->label('Urutan')
                     ->numeric()
@@ -57,6 +61,9 @@ class KategoriStatistikResource extends Resource
                 Tables\Columns\TextColumn::make('nama')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('slug')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('sumber')
+                    ->label('Sumber Data')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('order')
                     ->sortable(),

@@ -133,8 +133,10 @@ class ManagePpid extends Component
     {
         $dokumen = DokumenPpid::findOrFail($id);
         $dokumen->incrementDownloads();
-        
-        return Storage::disk('public')->download($dokumen->file_path, $dokumen->nama_dokumen . '.' . $dokumen->file_type);
+
+        // Sanitize filename to avoid Symfony HeaderUtils InvalidArgumentException
+        $safeFileName = preg_replace('/[\\\\\/]/', '_', $dokumen->nama_dokumen);
+        return Storage::disk('public')->download($dokumen->file_path, $safeFileName . '.' . $dokumen->file_type);
     }
 
     public function closeModal()

@@ -12,6 +12,7 @@ class KategoriStatistik extends Model
     protected $fillable = [
         'slug',
         'nama',
+        'sumber',
         'order',
     ];
 }

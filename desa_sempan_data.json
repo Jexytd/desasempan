@@ -1,0 +1,1661 @@
+{
+    "desa": "Desa Sempan",
+    "sumber": "Website.xlsx",
+    "catatan": "Setiap kategori merepresentasikan satu tabel\/label yang ada di file Excel (1 sheet bisa berisi lebih dari 1 tabel, contoh Sheet20). Field 'grup' hanya label pengelompokan opsional untuk menu, tidak memengaruhi jumlah kategori.",
+    "kategori": [
+        {
+            "id": "jumlah_rt_per_dusun",
+            "nama": "Jumlah Rukun Tetangga Berdasarkan Dusun",
+            "grup": "Wilayah",
+            "fields": [
+                {
+                    "label": "Nama Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Jumlah RT",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "DUSUN SINAR RAYA",
+                    "jumlah_rt": 2
+                },
+                {
+                    "dusun": "DUSUN PUSAKA JAYA",
+                    "jumlah_rt": 2
+                },
+                {
+                    "dusun": "DUSUN NEK GELONG",
+                    "jumlah_rt": 2
+                },
+                {
+                    "dusun": "DUSUN SELENDANG JAYA",
+                    "jumlah_rt": 2
+                },
+                {
+                    "dusun": "Total",
+                    "jumlah_rt": 8
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "nama_rt_per_dusun",
+            "nama": "Nama Rukun Tetangga di Desa",
+            "grup": "Wilayah",
+            "fields": [
+                {
+                    "label": "Nama Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Nama RT",
+                    "type": "text",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "DUSUN SINAR RAYA",
+                    "rt": "RT 01 DUSUN SINAR RAYA"
+                },
+                {
+                    "dusun": "DUSUN SINAR RAYA",
+                    "rt": "RT 02 DUSUN SINAR RAYA"
+                },
+                {
+                    "dusun": "DUSUN PUSAKA JAYA",
+                    "rt": "RT 04 DUSUN PUSAKA JAYA"
+                },
+                {
+                    "dusun": "DUSUN PUSAKA JAYA",
+                    "rt": "TRANS HARAPAN INDAH"
+                },
+                {
+                    "dusun": "DUSUN NEK GELONG",
+                    "rt": "RT 03 DUSUN NEK GELONG"
+                },
+                {
+                    "dusun": "DUSUN NEK GELONG",
+                    "rt": "RT 05 DUSUN NEK GELONG"
+                },
+                {
+                    "dusun": "DUSUN SELENDANG JAYA",
+                    "rt": "RT 06 DUSUN SELENDANG JAYA"
+                },
+                {
+                    "dusun": "DUSUN SELENDANG JAYA",
+                    "rt": "RT 08 DUSUN SELENDANG JAYA"
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "penggunaan_lahan",
+            "nama": "Luas Wilayah Menurut Penggunaan",
+            "grup": "Wilayah",
+            "fields": [
+                {
+                    "label": "Jenis Penggunaan Lahan",
+                    "type": "select",
+                    "options": [
+                        "Luas pemukiman",
+                        "Luas persawahan",
+                        "Luas perkebunan",
+                        "Luas kuburan",
+                        "Luas pekarangan",
+                        "Luas taman",
+                        "Perkantoran",
+                        "Luas prasarana umum lainnya"
+                    ]
+                },
+                {
+                    "label": "Luas (Ha)",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "wilayah": "Luas pemukiman",
+                    "luas_ha": 500
+                },
+                {
+                    "wilayah": "Luas persawahan",
+                    "luas_ha": 0.4
+                },
+                {
+                    "wilayah": "Luas perkebunan",
+                    "luas_ha": 3850
+                },
+                {
+                    "wilayah": "Luas kuburan",
+                    "luas_ha": 2.5
+                },
+                {
+                    "wilayah": "Luas pekarangan",
+                    "luas_ha": 350
+                },
+                {
+                    "wilayah": "Luas taman",
+                    "luas_ha": 0
+                },
+                {
+                    "wilayah": "Perkantoran",
+                    "luas_ha": 2.5
+                },
+                {
+                    "wilayah": "Luas prasarana umum lainnya",
+                    "luas_ha": 16.5
+                },
+                {
+                    "wilayah": "Total luas",
+                    "luas_ha": 4721.9
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "penduduk_jenis_kelamin",
+            "nama": "Jumlah Penduduk Menurut Jenis Kelamin",
+            "grup": "Kependudukan",
+            "fields": [
+                {
+                    "label": "Jenis Kelamin",
+                    "type": "select",
+                    "options": [
+                        "Laki-laki",
+                        "Perempuan"
+                    ]
+                },
+                {
+                    "label": "Tahun",
+                    "type": "number",
+                    "required": true
+                },
+                {
+                    "label": "Jumlah Penduduk",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "jenis_kelamin": "Laki-laki",
+                    "2023": 2045,
+                    "2024": 2036,
+                    "2025": 2047
+                },
+                {
+                    "jenis_kelamin": "Perempuan",
+                    "2023": 1833,
+                    "2024": 1825,
+                    "2025": 1847
+                },
+                {
+                    "jenis_kelamin": "Total",
+                    "2023": 3878,
+                    "2024": 3861,
+                    "2025": 3894
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "penduduk_interval_umur",
+            "nama": "Jumlah Penduduk Menurut Interval Umur",
+            "grup": "Kependudukan",
+            "fields": [
+                {
+                    "label": "Interval Umur",
+                    "type": "select",
+                    "options": [
+                        "< 7 Tahun",
+                        "7-18 Tahun",
+                        "19-55 Tahun",
+                        "≥56 tahun"
+                    ]
+                },
+                {
+                    "label": "Tahun",
+                    "type": "number",
+                    "required": true
+                },
+                {
+                    "label": "Jumlah Penduduk",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "interval_umur": "< 7 Tahun",
+                    "2023": 360,
+                    "2024": 274,
+                    "2025": 294
+                },
+                {
+                    "interval_umur": "7-18 Tahun",
+                    "2023": 844,
+                    "2024": 822,
+                    "2025": 829
+                },
+                {
+                    "interval_umur": "19-55 Tahun",
+                    "2023": 2221,
+                    "2024": 2269,
+                    "2025": 2287
+                },
+                {
+                    "interval_umur": "≥56 tahun",
+                    "2023": 453,
+                    "2024": 496,
+                    "2025": 490
+                },
+                {
+                    "interval_umur": "Total",
+                    "2023": 3878,
+                    "2024": 3861,
+                    "2025": 3894
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "penduduk_agama",
+            "nama": "Jumlah Penduduk Menurut Agama",
+            "grup": "Kependudukan",
+            "fields": [
+                {
+                    "label": "Agama",
+                    "type": "select",
+                    "options": [
+                        "Islam",
+                        "Kristen",
+                        "Katholik",
+                        "Hindu",
+                        "Budha",
+                        "Konghucu",
+                        "Kepercayaan Kepada Tuhan YME"
+                    ]
+                },
+                {
+                    "label": "Tahun",
+                    "type": "number",
+                    "required": true
+                },
+                {
+                    "label": "Jumlah Penduduk",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "agama": "Islam",
+                    "2023": 3878,
+                    "2024": 3861,
+                    "2025": 3890
+                },
+                {
+                    "agama": "Kristen",
+                    "2023": null,
+                    "2024": null,
+                    "2025": 4
+                },
+                {
+                    "agama": "Katholik",
+                    "2023": null,
+                    "2024": null,
+                    "2025": null
+                },
+                {
+                    "agama": "Hindu",
+                    "2023": null,
+                    "2024": null,
+                    "2025": null
+                },
+                {
+                    "agama": "Budha",
+                    "2023": null,
+                    "2024": null,
+                    "2025": null
+                },
+                {
+                    "agama": "Konghucu",
+                    "2023": null,
+                    "2024": null,
+                    "2025": null
+                },
+                {
+                    "agama": "Kepercayaan Kepada Tuhan YME",
+                    "2023": null,
+                    "2024": null,
+                    "2025": null
+                },
+                {
+                    "agama": "Total",
+                    "2023": 3878,
+                    "2024": 3861,
+                    "2025": 3894
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "angkatan_kerja",
+            "nama": "Jumlah Penduduk Angkatan Kerja",
+            "grup": "Kependudukan",
+            "fields": [
+                {
+                    "label": "Jenis Kelamin",
+                    "type": "select",
+                    "options": [
+                        "Laki-laki",
+                        "Perempuan"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "jenis_kelamin": "Laki-laki",
+                    "jumlah": 1458
+                },
+                {
+                    "jenis_kelamin": "Perempuan",
+                    "jumlah": 1306
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "status_pekerjaan_dusun",
+            "nama": "Status Pekerjaan Penduduk Usia Kerja (per Dusun)",
+            "grup": "Kependudukan",
+            "fields": [
+                {
+                    "label": "Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Status Pekerjaan",
+                    "type": "select",
+                    "options": [
+                        "Bekerja",
+                        "Tidak Bekerja"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Tidak Bekerja",
+                    "jumlah": 383
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Bekerja",
+                    "jumlah": 393
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "status_perkawinan_dusun",
+            "nama": "Status Perkawinan Penduduk (per Dusun)",
+            "grup": "Kependudukan",
+            "fields": [
+                {
+                    "label": "Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Status Perkawinan",
+                    "type": "select",
+                    "options": [
+                        "Sudah\/Pernah Menikah",
+                        "Belum Menikah"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Sudah\/Pernah Menikah",
+                    "jumlah": 425
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Belum Menikah",
+                    "jumlah": 524
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "kesejahteraan_keluarga",
+            "nama": "Jumlah Kepala Keluarga Menurut Kesejahteraan Keluarga",
+            "grup": "Kesejahteraan",
+            "fields": [
+                {
+                    "label": "Kategori Kesejahteraan",
+                    "type": "select",
+                    "options": [
+                        "Keluarga Pra Sejahtera",
+                        "Keluarga Sejahtera I",
+                        "Keluarga Sejahtera II",
+                        "Keluarga Sejahtera III",
+                        "Keluarga Sejahtera III Plus"
+                    ]
+                },
+                {
+                    "label": "Tahun",
+                    "type": "number",
+                    "required": true
+                },
+                {
+                    "label": "Jumlah Keluarga",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "kategori": "Keluarga Pra Sejahtera",
+                    "2023": 90,
+                    "2024": 90,
+                    "2025": 90
+                },
+                {
+                    "kategori": "Keluarga Sejahtera I",
+                    "2023": 124,
+                    "2024": 124,
+                    "2025": 124
+                },
+                {
+                    "kategori": "Keluarga Sejahtera II",
+                    "2023": 530,
+                    "2024": 530,
+                    "2025": 530
+                },
+                {
+                    "kategori": "Keluarga Sejahtera III",
+                    "2023": 225,
+                    "2024": 225,
+                    "2025": 225
+                },
+                {
+                    "kategori": "Keluarga Sejahtera III Plus",
+                    "2023": 28,
+                    "2024": 28,
+                    "2025": 28
+                },
+                {
+                    "kategori": "Total",
+                    "2023": 997,
+                    "2024": 997,
+                    "2025": 997
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "tingkat_pendidikan",
+            "nama": "Jumlah Penduduk Menurut Tingkat Pendidikan",
+            "grup": "Pendidikan",
+            "fields": [
+                {
+                    "label": "Tingkat Pendidikan",
+                    "type": "select",
+                    "options": [
+                        "Tamat SD\/sederajat",
+                        "Tamat SMP\/sederajat",
+                        "Tamat SMA\/sederajat",
+                        "Tamat D-1\/sederajat",
+                        "Tamat D-2\/sederajat",
+                        "Tamat D-3\/sederajat",
+                        "Tamat S-1\/sederajat",
+                        "Tamat S-2\/sederajat",
+                        "Tamat SLB A"
+                    ]
+                },
+                {
+                    "label": "Tahun",
+                    "type": "number",
+                    "required": true
+                },
+                {
+                    "label": "Jenis Kelamin",
+                    "type": "select",
+                    "options": [
+                        "Laki-laki",
+                        "Perempuan"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "tingkat": "Tamat SD\/sederajat",
+                    "2023_L": 383,
+                    "2023_P": 440,
+                    "2024_L": 383,
+                    "2024_P": 440,
+                    "2025_L": 343,
+                    "2025_P": 166
+                },
+                {
+                    "tingkat": "Tamat SMP\/sederajat",
+                    "2023_L": 211,
+                    "2023_P": 170,
+                    "2024_L": 211,
+                    "2024_P": 170,
+                    "2025_L": 213,
+                    "2025_P": 347
+                },
+                {
+                    "tingkat": "Tamat SMA\/sederajat",
+                    "2023_L": 576,
+                    "2023_P": 392,
+                    "2024_L": 576,
+                    "2024_P": 392,
+                    "2025_L": 657,
+                    "2025_P": 430
+                },
+                {
+                    "tingkat": "Tamat D-1\/sederajat",
+                    "2023_L": 3,
+                    "2023_P": 1,
+                    "2024_L": 3,
+                    "2024_P": 1,
+                    "2025_L": 5,
+                    "2025_P": 2
+                },
+                {
+                    "tingkat": "Tamat D-2\/sederajat",
+                    "2023_L": 1,
+                    "2023_P": 7,
+                    "2024_L": 1,
+                    "2024_P": 7,
+                    "2025_L": 2,
+                    "2025_P": 7
+                },
+                {
+                    "tingkat": "Tamat D-3\/sederajat",
+                    "2023_L": 32,
+                    "2023_P": 32,
+                    "2024_L": 32,
+                    "2024_P": 32,
+                    "2025_L": 29,
+                    "2025_P": 33
+                },
+                {
+                    "tingkat": "Tamat S-1\/sederajat",
+                    "2023_L": 59,
+                    "2023_P": 74,
+                    "2024_L": 59,
+                    "2024_P": 74,
+                    "2025_L": 77,
+                    "2025_P": 106
+                },
+                {
+                    "tingkat": "Tamat S-2\/sederajat",
+                    "2023_L": 4,
+                    "2023_P": 1,
+                    "2024_L": 4,
+                    "2024_P": 1,
+                    "2025_L": 4,
+                    "2025_P": 1
+                },
+                {
+                    "tingkat": "Tamat SLB A",
+                    "2023_L": 1,
+                    "2023_P": 0,
+                    "2024_L": 1,
+                    "2024_P": 0,
+                    "2025_L": 1,
+                    "2025_P": 0
+                },
+                {
+                    "tingkat": "Total",
+                    "2023_L": 1270,
+                    "2023_P": 1117,
+                    "2024_L": 1270,
+                    "2024_P": 1117,
+                    "2025_L": 1331,
+                    "2025_P": 1092
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "sarana_pendidikan",
+            "nama": "Jumlah Sarana Prasarana Pendidikan",
+            "grup": "Pendidikan",
+            "fields": [
+                {
+                    "label": "Jenis Sarana",
+                    "type": "select",
+                    "options": [
+                        "Perpustakaan Desa",
+                        "Gedung sekolah PAUD",
+                        "Gedung sekolah TK",
+                        "Gedung sekolah SD",
+                        "Gedung sekolah SMP",
+                        "Gedung sekolah SMA"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "sarana": "Perpustakaan Desa",
+                    "jumlah": 1
+                },
+                {
+                    "sarana": "Gedung sekolah PAUD",
+                    "jumlah": 0
+                },
+                {
+                    "sarana": "Gedung sekolah TK",
+                    "jumlah": 1
+                },
+                {
+                    "sarana": "Gedung sekolah SD",
+                    "jumlah": 3
+                },
+                {
+                    "sarana": "Gedung sekolah SMP",
+                    "jumlah": 1
+                },
+                {
+                    "sarana": "Gedung sekolah SMA",
+                    "jumlah": 0
+                },
+                {
+                    "sarana": "Total",
+                    "jumlah": 6
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "prasarana_kesehatan",
+            "nama": "Jumlah Prasarana dan Sarana Kesehatan",
+            "grup": "Kesehatan",
+            "fields": [
+                {
+                    "label": "Jenis Sarana Kesehatan",
+                    "type": "select",
+                    "options": [
+                        "Puskesmas pembantu",
+                        "Posyandu",
+                        "Rumah Bersalin"
+                    ]
+                },
+                {
+                    "label": "Jumlah (unit)",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "sarana": "Puskesmas pembantu",
+                    "jumlah_unit": 1
+                },
+                {
+                    "sarana": "Posyandu",
+                    "jumlah_unit": 2
+                },
+                {
+                    "sarana": "Rumah Bersalin",
+                    "jumlah_unit": 2
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "mata_pencaharian",
+            "nama": "Jumlah Penduduk Menurut Mata Pencaharian",
+            "grup": "Ekonomi",
+            "fields": [
+                {
+                    "label": "Jenis Pekerjaan",
+                    "type": "select",
+                    "options": [
+                        "PNS dan TNI\/Polri",
+                        "Swasta",
+                        "Wiraswasta",
+                        "Petani\/Buruh Tani\/Nelayan"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "pekerjaan": "PNS dan TNI\/Polri",
+                    "jumlah": 82
+                },
+                {
+                    "pekerjaan": "Swasta",
+                    "jumlah": 273
+                },
+                {
+                    "pekerjaan": "Wiraswasta",
+                    "jumlah": 137
+                },
+                {
+                    "pekerjaan": "Petani\/Buruh Tani\/Nelayan",
+                    "jumlah": 101
+                },
+                {
+                    "pekerjaan": "Total",
+                    "jumlah": 593
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "sektor_usaha",
+            "nama": "Jumlah Keluarga Menurut Sektor Usaha",
+            "grup": "Ekonomi",
+            "fields": [
+                {
+                    "label": "Sektor Usaha",
+                    "type": "select",
+                    "options": [
+                        "Pertanian",
+                        "Perkebunan",
+                        "Peternakan",
+                        "Perikanan",
+                        "Kerajinan",
+                        "Pertambangan",
+                        "Industri Kecil, menengah dan besar",
+                        "Jasa dan perdagangan"
+                    ]
+                },
+                {
+                    "label": "Jumlah Keluarga",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "sektor": "Pertanian",
+                    "jumlah_keluarga": 650
+                },
+                {
+                    "sektor": "Perkebunan",
+                    "jumlah_keluarga": 30
+                },
+                {
+                    "sektor": "Peternakan",
+                    "jumlah_keluarga": 5
+                },
+                {
+                    "sektor": "Perikanan",
+                    "jumlah_keluarga": 2
+                },
+                {
+                    "sektor": "Kerajinan",
+                    "jumlah_keluarga": 5
+                },
+                {
+                    "sektor": "Pertambangan",
+                    "jumlah_keluarga": 40
+                },
+                {
+                    "sektor": "Industri Kecil, menengah dan besar",
+                    "jumlah_keluarga": 30
+                },
+                {
+                    "sektor": "Jasa dan perdagangan",
+                    "jumlah_keluarga": 50
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "komoditas_tanaman_pangan",
+            "nama": "Luas dan Produktivitas Tanaman Pangan Menurut Komoditas",
+            "grup": "Ekonomi",
+            "fields": [
+                {
+                    "label": "Komoditas",
+                    "type": "select",
+                    "options": [
+                        "Cabe",
+                        "Tomat",
+                        "Terong",
+                        "Padi ladang",
+                        "Ubi kayu"
+                    ]
+                },
+                {
+                    "label": "Luas (Ha)",
+                    "type": "number",
+                    "required": true
+                },
+                {
+                    "label": "Produktivitas (Ton\/Ha)",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "komoditas": "Cabe",
+                    "luas_ha": 6.2,
+                    "produktivitas_ton_ha": 1.3
+                },
+                {
+                    "komoditas": "Tomat",
+                    "luas_ha": 0.4,
+                    "produktivitas_ton_ha": 0.2
+                },
+                {
+                    "komoditas": "Terong",
+                    "luas_ha": 3.7,
+                    "produktivitas_ton_ha": 2
+                },
+                {
+                    "komoditas": "Padi ladang",
+                    "luas_ha": 5,
+                    "produktivitas_ton_ha": 10
+                },
+                {
+                    "komoditas": "Ubi kayu",
+                    "luas_ha": 4.5,
+                    "produktivitas_ton_ha": 2
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "lembaga_kemasyarakatan",
+            "nama": "Jumlah Lembaga Kemasyarakatan",
+            "grup": "Kelembagaan",
+            "fields": [
+                {
+                    "label": "Nama Lembaga",
+                    "type": "select",
+                    "options": [
+                        "LPMD\/LPMK",
+                        "PKK",
+                        "Rukun Tetangga",
+                        "Karang Taruna",
+                        "Kelompok Tani\/Nelayan",
+                        "Lembaga Adat",
+                        "Badan Usaha Milik Desa",
+                        "Organisasi Keagamaan",
+                        "Yayasan"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "lembaga": "LPMD\/LPMK",
+                    "jumlah": 1
+                },
+                {
+                    "lembaga": "PKK",
+                    "jumlah": 1
+                },
+                {
+                    "lembaga": "Rukun Tetangga",
+                    "jumlah": 8
+                },
+                {
+                    "lembaga": "Karang Taruna",
+                    "jumlah": 1
+                },
+                {
+                    "lembaga": "Kelompok Tani\/Nelayan",
+                    "jumlah": 20
+                },
+                {
+                    "lembaga": "Lembaga Adat",
+                    "jumlah": 1
+                },
+                {
+                    "lembaga": "Badan Usaha Milik Desa",
+                    "jumlah": 1
+                },
+                {
+                    "lembaga": "Organisasi Keagamaan",
+                    "jumlah": 1
+                },
+                {
+                    "lembaga": "Yayasan",
+                    "jumlah": 1
+                }
+            ],
+            "sumber": "Profil Desa Sempan Tahun 2025"
+        },
+        {
+            "id": "prasarana_air_bersih_sanitasi",
+            "nama": "Jumlah Prasarana Air Bersih dan Sanitasi",
+            "grup": "Infrastruktur",
+            "fields": [
+                {
+                    "label": "Jenis Prasarana",
+                    "type": "select",
+                    "options": [
+                        "sumur pompa",
+                        "sumur gali",
+                        "hidran umum",
+                        "PAH",
+                        "tangki air bersih",
+                        "embung",
+                        "mata air",
+                        "bangunan pengolahan air bersih\/air minum",
+                        "Saluran drainase\/saluran pembuangan air limbah",
+                        "MCK Umum"
+                    ]
+                },
+                {
+                    "label": "Jumlah (unit)",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "prasarana": "sumur pompa",
+                    "jumlah_unit": 186
+                },
+                {
+                    "prasarana": "sumur gali",
+                    "jumlah_unit": 235
+                },
+                {
+                    "prasarana": "hidran umum",
+                    "jumlah_unit": 2
+                },
+                {
+                    "prasarana": "PAH",
+                    "jumlah_unit": 0
+                },
+                {
+                    "prasarana": "tangki air bersih",
+                    "jumlah_unit": 3
+                },
+                {
+                    "prasarana": "embung",
+                    "jumlah_unit": 3
+                },
+                {
+                    "prasarana": "mata air",
+                    "jumlah_unit": 0
+                },
+                {
+                    "prasarana": "bangunan pengolahan air bersih\/air minum",
+                    "jumlah_unit": 2
+                },
+                {
+                    "prasarana": "Saluran drainase\/saluran pembuangan air limbah",
+                    "jumlah_unit": 1
+                },
+                {
+                    "prasarana": "MCK Umum",
+                    "jumlah_unit": 6
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "prasarana_energi_penerangan",
+            "nama": "Jumlah Prasarana Energi dan Penerangan",
+            "grup": "Infrastruktur",
+            "fields": [
+                {
+                    "label": "Jenis Prasarana",
+                    "type": "select",
+                    "options": [
+                        "Listrik PLN",
+                        "Diesel umum",
+                        "Genset pribadi"
+                    ]
+                },
+                {
+                    "label": "Jumlah (unit)",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "prasarana": "Listrik PLN",
+                    "jumlah_unit": 1069
+                },
+                {
+                    "prasarana": "Diesel umum",
+                    "jumlah_unit": null
+                },
+                {
+                    "prasarana": "Genset pribadi",
+                    "jumlah_unit": 9
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "status_hunian_dusun",
+            "nama": "Jumlah Keluarga Berdasarkan Akses Hunian Layak (per Dusun)",
+            "grup": "Perumahan & Sanitasi",
+            "fields": [
+                {
+                    "label": "Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Status Hunian",
+                    "type": "select",
+                    "options": [
+                        "Layak",
+                        "Tidak Layak"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Layak",
+                    "jumlah": 22
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Tidak Layak",
+                    "jumlah": 270,
+                    "catatan": "Banyak disebabkan oleh bahan atap rumah yang masih asbes"
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "status_kepemilikan_rumah_dusun",
+            "nama": "Jumlah Keluarga Berdasarkan Status Kepemilikan Rumah (per Dusun)",
+            "grup": "Perumahan & Sanitasi",
+            "fields": [
+                {
+                    "label": "Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Status Kepemilikan Rumah",
+                    "type": "select",
+                    "options": [
+                        "Milik Sendiri",
+                        "Kontrak\/Sewa",
+                        "Bebas Sewa",
+                        "Lainnya"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Milik Sendiri",
+                    "jumlah": 273
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Kontrak\/Sewa",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Bebas Sewa",
+                    "jumlah": 19
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Lainnya",
+                    "jumlah": 0
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "bahan_atap_rumah_dusun",
+            "nama": "Jumlah Keluarga Berdasarkan Bahan Atap Rumah (per Dusun)",
+            "grup": "Perumahan & Sanitasi",
+            "fields": [
+                {
+                    "label": "Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Bahan Atap Rumah",
+                    "type": "select",
+                    "options": [
+                        "Beton",
+                        "Genteng",
+                        "Seng",
+                        "Asbes",
+                        "Bambu",
+                        "Kayu\/Sirap",
+                        "Jerami\/Ijuk\/Daun-daun\/Rumbia",
+                        "Lainnya"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Beton",
+                    "jumlah": 6
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Genteng",
+                    "jumlah": 15
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Seng",
+                    "jumlah": 1
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Asbes",
+                    "jumlah": 270
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Bambu",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Kayu\/Sirap",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Jerami\/Ijuk\/Daun-daun\/Rumbia",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Lainnya",
+                    "jumlah": 0
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "bahan_dinding_rumah_dusun",
+            "nama": "Jumlah Keluarga Berdasarkan Bahan Dinding Rumah (per Dusun)",
+            "grup": "Perumahan & Sanitasi",
+            "fields": [
+                {
+                    "label": "Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Bahan Dinding Rumah",
+                    "type": "select",
+                    "options": [
+                        "Tembok",
+                        "Plesteran anyaman bambu\/kawat",
+                        "Kayu\/papan\/gipsum\/GRC\/calciboard",
+                        "Anyaman Bambu",
+                        "Batang Kayu",
+                        "Bambu",
+                        "Lainnya"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Tembok",
+                    "jumlah": 290
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Plesteran anyaman bambu\/kawat",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Kayu\/papan\/gipsum\/GRC\/calciboard",
+                    "jumlah": 2
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Anyaman Bambu",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Batang Kayu",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Bambu",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Lainnya",
+                    "jumlah": 0
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "bahan_lantai_rumah_dusun",
+            "nama": "Jumlah Keluarga Berdasarkan Bahan Lantai Rumah (per Dusun)",
+            "grup": "Perumahan & Sanitasi",
+            "fields": [
+                {
+                    "label": "Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Bahan Lantai Rumah",
+                    "type": "select",
+                    "options": [
+                        "Marmer\/Granit",
+                        "Keramik",
+                        "Parket\/Vinil\/Karpet",
+                        "Ubin\/Tegel\/Teraso",
+                        "Kayu\/Papan",
+                        "Semen\/Bata Merah",
+                        "Bambu",
+                        "Tanah",
+                        "Lainnya"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Marmer\/Granit",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Keramik",
+                    "jumlah": 224
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Parket\/Vinil\/Karpet",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Ubin\/Tegel\/Teraso",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Kayu\/Papan",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Semen\/Bata Merah",
+                    "jumlah": 68
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Bambu",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Tanah",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "bahan": "Lainnya",
+                    "jumlah": 0
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "sumber_air_minum_dusun",
+            "nama": "Jumlah Keluarga Berdasarkan Sumber Air Minum Utama (per Dusun)",
+            "grup": "Perumahan & Sanitasi",
+            "fields": [
+                {
+                    "label": "Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Sumber Air Minum Utama",
+                    "type": "select",
+                    "options": [
+                        "Air kemasan bermerk",
+                        "Air isi ulang",
+                        "Leding",
+                        "Sumur bor\/pompa",
+                        "Sumur terlindungi",
+                        "Sumur tak terlindungi",
+                        "Mata air terlindungi",
+                        "Mata air tak terlindungi",
+                        "Air permukaan",
+                        "Air hujan",
+                        "Lainnya"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "Selendang Jaya",
+                    "sumber": "Air kemasan bermerk",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "sumber": "Air isi ulang",
+                    "jumlah": 283
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "sumber": "Leding",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "sumber": "Sumur bor\/pompa",
+                    "jumlah": 2
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "sumber": "Sumur terlindungi",
+                    "jumlah": 7
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "sumber": "Sumur tak terlindungi",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "sumber": "Mata air terlindungi",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "sumber": "Mata air tak terlindungi",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "sumber": "Air permukaan",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "sumber": "Air hujan",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "sumber": "Lainnya",
+                    "jumlah": 0
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "ketersediaan_jamban_dusun",
+            "nama": "Jumlah Keluarga Berdasarkan Ketersediaan Jamban (per Dusun)",
+            "grup": "Perumahan & Sanitasi",
+            "fields": [
+                {
+                    "label": "Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Ketersediaan Jamban",
+                    "type": "select",
+                    "options": [
+                        "Ada, digunakan oleh anggota keluarga dalam satu rumah",
+                        "Ada, digunakan bersama oleh anggota keluarga dari beberapa rumah",
+                        "Ada, di MCK komunal",
+                        "Ada, di MCK umum\/siapaun menggunakan",
+                        "Ada, anggota keluarga tidak menggunakan",
+                        "Tidak ada"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Ada, digunakan oleh anggota keluarga dalam satu rumah",
+                    "jumlah": 292
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Ada, digunakan bersama oleh anggota keluarga dari beberapa rumah",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Ada, di MCK komunal",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Ada, di MCK umum\/siapaun menggunakan",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Ada, anggota keluarga tidak menggunakan",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "status": "Tidak ada",
+                    "jumlah": 0
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "fasilitas_toilet_dusun",
+            "nama": "Jumlah Keluarga Berdasarkan Fasilitas Toilet (per Dusun)",
+            "grup": "Perumahan & Sanitasi",
+            "fields": [
+                {
+                    "label": "Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Fasilitas Toilet",
+                    "type": "select",
+                    "options": [
+                        "Leher angsa",
+                        "Plengsengan dengan tutup",
+                        "Plengsengan tanpa tutup",
+                        "Cemplung\/cubluk"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "Selendang Jaya",
+                    "fasilitas": "Leher angsa",
+                    "jumlah": 292
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "fasilitas": "Plengsengan dengan tutup",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "fasilitas": "Plengsengan tanpa tutup",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "fasilitas": "Cemplung\/cubluk",
+                    "jumlah": 0
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        },
+        {
+            "id": "fasilitas_pembuangan_tinja_dusun",
+            "nama": "Jumlah Keluarga Berdasarkan Fasilitas Pembuangan Tinja (per Dusun)",
+            "grup": "Perumahan & Sanitasi",
+            "fields": [
+                {
+                    "label": "Dusun",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "Fasilitas Pembuangan Tinja",
+                    "type": "select",
+                    "options": [
+                        "Tangki septik",
+                        "IPAL",
+                        "Kolam\/sawah\/sungai\/danau\/laut",
+                        "Lubang tanah",
+                        "Pantai\/tanah lapang\/kebun",
+                        "Lainnya"
+                    ]
+                },
+                {
+                    "label": "Jumlah",
+                    "type": "number",
+                    "required": true
+                }
+            ],
+            "data": [
+                {
+                    "dusun": "Selendang Jaya",
+                    "fasilitas": "Tangki septik",
+                    "jumlah": 292
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "fasilitas": "IPAL",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "fasilitas": "Kolam\/sawah\/sungai\/danau\/laut",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "fasilitas": "Lubang tanah",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "fasilitas": "Pantai\/tanah lapang\/kebun",
+                    "jumlah": 0
+                },
+                {
+                    "dusun": "Selendang Jaya",
+                    "fasilitas": "Lainnya",
+                    "jumlah": 0
+                }
+            ],
+            "sumber": "Pendataan Lengkap Perumahan Desa Sempan Tahun 2026"
+        }
+    ]
+}

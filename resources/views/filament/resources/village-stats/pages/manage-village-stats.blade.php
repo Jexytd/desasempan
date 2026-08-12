@@ -7,9 +7,29 @@
                 <h2 style="font-size: 1.125rem; font-weight: 600;">Pengaturan Data Statistik</h2>
                 <div style="display: flex; align-items: center; gap: 0.75rem;">
                     <span style="font-size: 0.875rem; font-weight: 500;">Tahun:</span>
-                    <select wire:model.live="year" style="padding: 0.5rem 2rem 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid #d1d5db; background-color: transparent; font-size: 0.875rem; outline: none; cursor: pointer; min-width: 120px;" class="dark:border-gray-700 dark:text-white">
+                    <select
+                        wire:model.live="year"
+                        class="dark:border-gray-700 dark:text-white"
+                        style="
+                            padding: 0.5rem 2rem 0.5rem 0.75rem;
+                            border-radius: 0.5rem;
+                            border: 1px solid #374151;
+                            background-color: #111827;
+                            color: white;
+                            font-size: 0.875rem;
+                            outline: none;
+                            cursor: pointer;
+                            min-width: 120px;
+                            color-scheme: dark;
+                        "
+                    >
                         @for($i = date('Y') + 1; $i >= 2023; $i--)
-                            <option value="{{ $i }}">{{ $i }}</option>
+                            <option
+                                value="{{ $i }}"
+                                style="background-color: #111827; color: white;"
+                            >
+                                {{ $i }}
+                            </option>
                         @endfor
                     </select>
                 </div>

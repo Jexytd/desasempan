@@ -121,6 +121,7 @@
                 @foreach($allKategori as $key => $cat)
                     @php
                         $kategoriLabel = is_array($cat) ? $cat['label'] : $cat;
+                        $sumberText = is_array($cat) ? ($cat['sumber'] ?? null) : null;
                         $items = $allData->get($key, collect([]));
                         $hasData = $items->isNotEmpty();
                         $totalItems = $items->count();
@@ -149,15 +150,23 @@
                     <div class="bg-[#131d31] border border-slate-800 rounded-xl flex flex-col overflow-hidden shadow-lg hover:border-slate-700 transition-colors accordion-card">
                         <!-- Card Header -->
                         <div class="accordion-header cursor-pointer bg-[#1e293b]/80 px-5 py-4 border-b border-slate-700/80 flex items-center justify-between transition-colors hover:bg-slate-700/50">
-                            <div class="flex items-center gap-3">
-                                <h2 class="text-base font-bold text-white flex items-center gap-2">
-                                    <i class="fas {{ $iconMap[$key] ?? 'fa-chart-bar' }} text-blue-400"></i>
-                                    {{ $kategoriLabel }}
-                                </h2>
-                                @if($hasData)
-                                    <span class="text-xs text-slate-500 font-medium">({{ $totalItems }})</span>
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center gap-3">
+                                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                                        <i class="fas {{ $iconMap[$key] ?? 'fa-chart-bar' }} text-blue-400"></i>
+                                        {{ $kategoriLabel }}
+                                    </h2>
+                                    @if($hasData)
+                                        <span class="text-xs text-slate-500 font-medium">({{ $totalItems }})</span>
+                                    @endif
+                                    <i class="fas fa-chevron-down text-slate-400 text-xs transition-transform duration-300 chevron-icon"></i>
+                                </div>
+                                @if($sumberText)
+                                    <div class="text-[11px] text-slate-400 font-normal flex items-center gap-1">
+                                        <i class="fas fa-database text-slate-500 text-[10px]"></i>
+                                        <span>Sumber: <strong class="text-slate-300">{{ $sumberText }}</strong></span>
+                                    </div>
                                 @endif
-                                <i class="fas fa-chevron-down text-slate-400 text-xs transition-transform duration-300 chevron-icon"></i>
                             </div>
                             @if($hasData)
                                 <a href="{{ route('statistik.export.kategori', ['year' => $currentTahun, 'category' => $key]) }}" class="text-emerald-400 hover:text-emerald-300 text-xs font-medium transition-colors export-btn relative z-10 bg-slate-800/50 px-2.5 py-1 rounded-md" title="Export {{ $kategoriLabel }}">
@@ -171,9 +180,34 @@
                             @if($hasData)
                                 <div class="px-5 py-3 space-y-0">
                                     @foreach($previewItems as $row)
-                                        <div class="flex items-center justify-between py-2 border-b border-slate-800/50 last:border-b-0">
-                                            <span class="text-sm text-slate-300 truncate mr-3">{{ $row->label }}</span>
-                                            <span class="text-sm font-semibold text-emerald-400 whitespace-nowrap tabular-nums">{{ number_format($row->jumlah_total) }}</span>
+                                        <div class="py-2 border-b border-slate-800/50 last:border-b-0">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-sm font-medium text-slate-300 truncate mr-3">{{ $row->label }}</span>
+                                                <span class="text-sm font-semibold text-emerald-400 whitespace-nowrap tabular-nums">{{ number_format($row->jumlah_total) }}</span>
+                                            </div>
+
+                                            @if($key === 'wilayah')
+                                                @php
+                                                    $extra = $row->extra_data ?? [];
+                                                    $rtList = $extra['rt_list'] ?? ($row->sub_label ?? null);
+                                                    $rwList = $extra['rw_list'] ?? null;
+                                                @endphp
+                                                @if($rtList || $rwList)
+                                                    <div class="flex items-center gap-3 mt-1 text-xs text-slate-400">
+                                                        @if($rtList)
+                                                            <span><strong class="text-slate-300">RT:</strong> {{ $rtList }}</span>
+                                                        @endif
+                                                        @if($rwList)
+                                                            <span><strong class="text-slate-300">RW:</strong> {{ $rwList }}</span>
+                                                        @endif
+                                                    </div>
+                                                @endif
+                                            @elseif(($row->jumlah_laki ?? 0) > 0 || ($row->jumlah_perempuan ?? 0) > 0)
+                                                <div class="flex items-center gap-3 mt-1 text-xs text-slate-400">
+                                                    <span><strong class="text-blue-400">Laki-Laki:</strong> {{ number_format($row->jumlah_laki ?? 0) }}</span>
+                                                    <span><strong class="text-pink-400">Perempuan:</strong> {{ number_format($row->jumlah_perempuan ?? 0) }}</span>
+                                                </div>
+                                            @endif
                                         </div>
                                     @endforeach
                                 </div>

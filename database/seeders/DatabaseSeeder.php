@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
             PublikasiDesaCantikSeeder::class,
             StatistikKependudukanSeeder::class,
             SiteSettingSeeder::class,
+            VillageDataJsonSeeder::class,
         ]);
     }
 }
