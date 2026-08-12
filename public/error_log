@@ -1,0 +1,1 @@
+[18-Dec-2025 15:02:33 Asia/Jakarta] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.3.28. in /home/desr8564/public_html/vendor/composer/platform_check.php on line 22
