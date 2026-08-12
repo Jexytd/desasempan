@@ -100,7 +100,6 @@ class VillageStatForm
                                     ->hint('Auto-sum dari Laki-laki + Perempuan')
                                     ->disabled()
                                     ->dehydrated(),
-                                TextInput::make('data.households_total')->label('Total KK')->numeric(),
                                 TextInput::make('data.male_total')
                                     ->label('Laki-laki')
                                     ->numeric()
@@ -135,9 +134,10 @@ class VillageStatForm
                         Grid::make(1)
                             ->visible(fn (Get $get) => $get('category') === 'usia')
                             ->schema([
-                                TextInput::make('data.age_0_14')->label('0-14 Tahun')->numeric(),
-                                TextInput::make('data.age_15_64')->label('15-64 Tahun')->numeric(),
-                                TextInput::make('data.age_65_plus')->label('65+ Tahun')->numeric(),
+                                TextInput::make('data.age_under_7')->label('< 7 Tahun')->numeric(),
+                                TextInput::make('data.age_7_18')->label('7-18 Tahun')->numeric(),
+                                TextInput::make('data.age_19_55')->label('19-55 Tahun')->numeric(),
+                                TextInput::make('data.age_56_plus')->label('≥56 Tahun')->numeric(),
                                 FileUpload::make('file_path')
                                     ->label('Upload File Excel / CSV Statistik')
                                     ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv'])

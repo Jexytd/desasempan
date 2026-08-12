@@ -86,9 +86,10 @@ class VillageStat extends Model
         } elseif ($category === 'usia') {
             StatistikKependudukan::where('kategori', 'usia')->where('tahun', $year)->delete();
             $ageMap = [
-                'age_0_14'   => '0-14 Tahun',
-                'age_15_64'  => '15-64 Tahun',
-                'age_65_plus'=> '65+ Tahun',
+                'age_under_7' => '< 7 Tahun',
+                'age_7_18'    => '7-18 Tahun',
+                'age_19_55'   => '19-55 Tahun',
+                'age_56_plus' => '≥56 Tahun',
             ];
             $order = 1;
             foreach ($ageMap as $key => $label) {

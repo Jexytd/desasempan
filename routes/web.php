@@ -1,8 +1,14 @@
+
+text/x-generic web.php ( PHP script, ASCII text, with CRLF line terminators )
 <?php
 
+use App\Exports\StatistikExport;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
+use Maatwebsite\Excel\Facades\Excel;
+
+
 
 Route::get('/', function () {
     $villageHead = \App\Models\VillageOfficial::where('position_type', 'head')->where('is_active', true)->first();
@@ -104,19 +110,11 @@ Route::get('/statistik-kependudukan', function (\Illuminate\Http\Request $reques
     $currentTahun = (int) $request->get('tahun', 2026);
     $currentKategori = $request->get('kategori', 'lembaga_ekonomi');
 
-    $yearsFromStat = \App\Models\StatistikKependudukan::select('tahun')
+    $availableYears = \App\Models\StatistikKependudukan::select('tahun')
         ->distinct()
+        ->orderBy('tahun', 'desc')
         ->pluck('tahun')
         ->toArray();
-
-    $yearsFromVillage = \App\Models\VillageStat::select('year as tahun')
-        ->whereNotNull('year')
-        ->distinct()
-        ->pluck('tahun')
-        ->toArray();
-
-    $availableYears = array_unique(array_merge($yearsFromStat, $yearsFromVillage));
-    rsort($availableYears);
 
     if (empty($availableYears)) {
         $availableYears = [2026, 2025, 2024];
@@ -171,6 +169,36 @@ Route::get('/statistik-kependudukan', function (\Illuminate\Http\Request $reques
 
     return view('statistik-kependudukan', compact('items', 'availableYears', 'currentTahun', 'currentKategori', 'pageTitle', 'kategoriLabel', 'fileExcel', 'allKategori'));
 })->name('statistik.kependudukan');
+
+Route::get('/statistik-kependudukan/export/{year}', function ($year) {
+    // Cek apakah ada data pada tahun tersebut
+    $dataExists = \App\Models\StatistikKependudukan::where('tahun', $year)->exists();
+
+    if (!$dataExists) {
+        return redirect()->back()->with('error', 'Tidak ada data untuk diexport pada tahun ' . $year);
+    }
+
+    $fileName = "Statistik_Lengkap_Desa_Sempan_{$year}.xlsx";
+
+    return Excel::download(new \App\Exports\StatistikExport((int)$year), $fileName);
+})->name('statistik.export');
+
+Route::get('/statistik-kependudukan/export-category/{year}/{category}', function ($year, $category) {
+    $dataExists = \App\Models\StatistikKependudukan::where('tahun', $year)
+        ->where('kategori', $category)
+        ->exists();
+
+    if (!$dataExists) {
+        return redirect()->back()->with('error', 'Tidak ada data kategori untuk diexport pada tahun ' . $year);
+    }
+
+    $kategoriModel = \App\Models\KategoriStatistik::where('slug', $category)->first();
+    $kategoriNama = $kategoriModel ? $kategoriModel->nama : ucfirst(str_replace('_', ' ', $category));
+
+    $fileName = "Statistik_{$kategoriNama}_Desa_Sempan_{$year}.xlsx";
+
+    return Excel::download(new \App\Exports\StatistikKategoriSheet((int)$year, $category, $kategoriNama), $fileName);
+})->name('statistik.export.kategori');
 
 Route::get('/statistik-kependudukan/download/{year}/{category}', function ($year, $category) {
     $stat = \App\Models\VillageStat::where('year', $year)

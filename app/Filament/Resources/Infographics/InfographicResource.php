@@ -126,16 +126,19 @@ class InfographicResource extends Resource
                 Section::make('Kelompok Usia')
                     ->collapsible()
                     ->schema([
-                        Grid::make(3)
+                        Grid::make(4)
                             ->schema([
-                                TextInput::make('age_0_14')
-                                    ->label('Usia 0-14 Tahun')
+                                TextInput::make('age_under_7')
+                                    ->label('Usia < 7 Tahun')
                                     ->numeric(),
-                                TextInput::make('age_15_64')
-                                    ->label('Usia 15-64 Tahun')
+                                TextInput::make('age_7_18')
+                                    ->label('Usia 7-18 Tahun')
                                     ->numeric(),
-                                TextInput::make('age_65_plus')
-                                    ->label('Usia 65+ Tahun')
+                                TextInput::make('age_19_55')
+                                    ->label('Usia 19-55 Tahun')
+                                    ->numeric(),
+                                TextInput::make('age_56_plus')
+                                    ->label('Usia ≥56 Tahun')
                                     ->numeric(),
                             ]),
                     ]),

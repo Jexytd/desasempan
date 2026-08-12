@@ -116,12 +116,22 @@
                                 {{ $pageTitle }}
                             </h1>
                             
-                            @if(isset($fileExcel) && $fileExcel->file_path)
-                                <a href="{{ route('statistik.download', ['year' => $currentTahun, 'category' => $currentKategori]) }}" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-2 px-4 rounded-lg transition-colors shadow-lg shadow-emerald-900/20">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <a href="{{ route('statistik.export.kategori', ['year' => $currentTahun, 'category' => $currentKategori]) }}" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-2 px-4 rounded-lg transition-colors shadow-lg shadow-emerald-900/20 text-sm">
                                     <i class="fas fa-file-excel"></i>
-                                    <span>Download Excel</span>
+                                    <span>Export Kategori Ini</span>
                                 </a>
-                            @endif
+                                <a href="{{ route('statistik.export', ['year' => $currentTahun]) }}" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-medium py-2 px-4 rounded-lg transition-colors shadow-lg shadow-blue-900/20 text-sm">
+                                    <i class="fas fa-file-excel"></i>
+                                    <span>Export Semua Kategori</span>
+                                </a>
+                                @if(isset($fileExcel) && $fileExcel->file_path)
+                                    <a href="{{ route('statistik.download', ['year' => $currentTahun, 'category' => $currentKategori]) }}" class="inline-flex items-center gap-2 bg-slate-700 hover:bg-slate-600 text-white font-medium py-2 px-4 rounded-lg transition-colors shadow-lg text-sm">
+                                        <i class="fas fa-download"></i>
+                                        <span>Download File Asli</span>
+                                    </a>
+                                @endif
+                            </div>
                         </div>
 
                         <!-- Table Wrapper -->

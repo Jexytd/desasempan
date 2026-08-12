@@ -364,10 +364,10 @@
     @php
         $usiaLabels = (isset($statistikGrouped['usia']) && $statistikGrouped['usia']->count() > 0)
             ? $statistikGrouped['usia']->pluck('label')->toArray()
-            : ['0-14 tahun', '15-64 tahun', '65+ tahun'];
+            : ['< 7 Tahun', '7-18 Tahun', '19-55 Tahun', '≥56 Tahun'];
         $usiaData = (isset($statistikGrouped['usia']) && $statistikGrouped['usia']->count() > 0)
             ? $statistikGrouped['usia']->pluck('jumlah_total')->toArray()
-            : [($infografis?->age_0_14 ?? 1450), ($infografis?->age_15_64 ?? 3620), ($infografis?->age_65_plus ?? 350)];
+            : [($infografis?->age_under_7 ?? 294), ($infografis?->age_7_18 ?? 802), ($infografis?->age_19_55 ?? 2287), ($infografis?->age_56_plus ?? 490)];
 
         $pendidikanLabels = (isset($statistikGrouped['pendidikan']) && $statistikGrouped['pendidikan']->count() > 0)
             ? $statistikGrouped['pendidikan']->pluck('label')->toArray()
