@@ -55,7 +55,7 @@ class StatistikKependudukanForm
                                 'wilayah' => 'cth: Dusun I, Dusun II',
                                 'pendidikan' => 'cth: SD / Sederajat, SLTA / Sederajat',
                                 'pekerjaan' => 'cth: Petani, Wiraswasta, PNS',
-                                'usia' => 'cth: 0 - 4 Tahun, 15 - 64 Tahun',
+                                'usia' => 'cth: < 7 Tahun, 7-18 Tahun, 19-55 Tahun, ≥56 Tahun',
                                 'agama' => 'cth: Islam, Kristen, Katolik',
                                 'kewarganegaraan' => 'cth: WNI, WNA',
                                 'cacat' => 'cth: Cacat Fisik, Cacat Netra',

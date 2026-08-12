@@ -1,5 +1,3 @@
-
-text/x-generic web.php ( PHP script, ASCII text, with CRLF line terminators )
 <?php
 
 use App\Exports\StatistikExport;
@@ -108,7 +106,6 @@ Route::redirect('/publikasi', '/publikasi-desa-cantik');
 
 Route::get('/statistik-kependudukan', function (\Illuminate\Http\Request $request) {
     $currentTahun = (int) $request->get('tahun', 2026);
-    $currentKategori = $request->get('kategori', 'lembaga_ekonomi');
 
     $availableYears = \App\Models\StatistikKependudukan::select('tahun')
         ->distinct()
@@ -120,11 +117,11 @@ Route::get('/statistik-kependudukan', function (\Illuminate\Http\Request $reques
         $availableYears = [2026, 2025, 2024];
     }
 
-    $items = \App\Models\StatistikKependudukan::where('tahun', $currentTahun)
-        ->where('kategori', $currentKategori)
+    $allData = \App\Models\StatistikKependudukan::where('tahun', $currentTahun)
         ->orderBy('order')
         ->orderBy('id')
-        ->get();
+        ->get()
+        ->groupBy('kategori');
 
     // Load categories from DB, fallback to defaults if table is empty
     $dbKategori = \App\Models\KategoriStatistik::orderBy('order')->get();
@@ -145,29 +142,9 @@ Route::get('/statistik-kependudukan', function (\Illuminate\Http\Request $reques
         ]);
     }
 
-    $kategoriModel = $dbKategori->firstWhere('slug', $currentKategori);
-    $kategoriNama = $kategoriModel ? $kategoriModel->nama : ucfirst(str_replace('_', ' ', $currentKategori));
+    $pageTitle = "Statistik Kependudukan Desa Sempan, {$currentTahun}";
 
-    $pageTitle = "Statistik Berdasarkan {$kategoriNama} di Desa Sempan, {$currentTahun}";
-    $kategoriLabel = $kategoriNama;
-
-    $fileExcel = \App\Models\StatistikKependudukanFile::where('tahun', $currentTahun)
-        ->where('kategori_slug', $currentKategori)
-        ->whereNotNull('file_path')
-        ->latest('id')
-        ->first();
-
-    if (!$fileExcel) {
-        $villageStat = \App\Models\VillageStat::where('year', $currentTahun)
-            ->where('category', $currentKategori)
-            ->whereNotNull('file_path')
-            ->first();
-        if ($villageStat) {
-            $fileExcel = (object) ['file_path' => $villageStat->file_path];
-        }
-    }
-
-    return view('statistik-kependudukan', compact('items', 'availableYears', 'currentTahun', 'currentKategori', 'pageTitle', 'kategoriLabel', 'fileExcel', 'allKategori'));
+    return view('statistik-kependudukan', compact('allData', 'availableYears', 'currentTahun', 'pageTitle', 'allKategori'));
 })->name('statistik.kependudukan');
 
 Route::get('/statistik-kependudukan/export/{year}', function ($year) {

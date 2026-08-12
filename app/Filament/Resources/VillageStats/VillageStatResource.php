@@ -2,9 +2,6 @@
 
 namespace App\Filament\Resources\VillageStats;
 
-use App\Filament\Resources\VillageStats\Pages\CreateVillageStat;
-use App\Filament\Resources\VillageStats\Pages\EditVillageStat;
-use App\Filament\Resources\VillageStats\Pages\ListVillageStats;
 use App\Filament\Resources\VillageStats\Schemas\VillageStatForm;
 use App\Filament\Resources\VillageStats\Tables\VillageStatsTable;
 use App\Models\VillageStat;
@@ -47,9 +44,7 @@ class VillageStatResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => ListVillageStats::route('/'),
-            'create' => CreateVillageStat::route('/create'),
-            'edit' => EditVillageStat::route('/{record}/edit'),
+            'index' => Pages\ManageVillageStats::route('/'),
         ];
     }
 }

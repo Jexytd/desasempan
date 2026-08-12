@@ -46,15 +46,6 @@ class VillageStatForm
                                 TextInput::make('data.description')
                                     ->label('Keterangan')
                                     ->placeholder('Contoh: Data Awal Tahun'),
-                                FileUpload::make('file_path')
-                                    ->label('Upload File Excel / CSV Statistik')
-                                    ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv'])
-                                    ->disk('public')
-                                    ->directory('village-stats-excel')
-                                    ->visibility('public')
-                                    ->deletable(true)
-                                    ->downloadable()
-                                    ->openable(),
                             ]),
 
                         Grid::make(1)
@@ -79,15 +70,6 @@ class VillageStatForm
                                     ->reorderable(true)
                                     ->collapsible()
                                     ->itemLabel(fn (array $state): ?string => $state['dusun_name'] ?? 'Dusun Baru'),
-                                FileUpload::make('file_path')
-                                    ->label('Upload File Excel / CSV Statistik')
-                                    ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv'])
-                                    ->disk('public')
-                                    ->directory('village-stats-excel')
-                                    ->visibility('public')
-                                    ->deletable(true)
-                                    ->downloadable()
-                                    ->openable(),
                             ]),
 
                         Grid::make(1)
@@ -120,15 +102,6 @@ class VillageStatForm
                                         $female = (int) ($get('data.female_total') ?? 0);
                                         $set('data.population_total', ($male + $female) ?: null);
                                     }),
-                                FileUpload::make('file_path')
-                                    ->label('Upload File Excel / CSV Statistik')
-                                    ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv'])
-                                    ->disk('public')
-                                    ->directory('village-stats-excel')
-                                    ->visibility('public')
-                                    ->deletable(true)
-                                    ->downloadable()
-                                    ->openable(),
                             ]),
 
                         Grid::make(1)
@@ -138,15 +111,6 @@ class VillageStatForm
                                 TextInput::make('data.age_7_18')->label('7-18 Tahun')->numeric(),
                                 TextInput::make('data.age_19_55')->label('19-55 Tahun')->numeric(),
                                 TextInput::make('data.age_56_plus')->label('≥56 Tahun')->numeric(),
-                                FileUpload::make('file_path')
-                                    ->label('Upload File Excel / CSV Statistik')
-                                    ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv'])
-                                    ->disk('public')
-                                    ->directory('village-stats-excel')
-                                    ->visibility('public')
-                                    ->deletable(true)
-                                    ->downloadable()
-                                    ->openable(),
                             ]),
 
                         Grid::make(1)
@@ -158,15 +122,6 @@ class VillageStatForm
                                 TextInput::make('data.edu_d3')->label('D3')->numeric(),
                                 TextInput::make('data.edu_s1')->label('S1')->numeric(),
                                 TextInput::make('data.edu_s2_s3')->label('S2/S3')->numeric(),
-                                FileUpload::make('file_path')
-                                    ->label('Upload File Excel / CSV Statistik')
-                                    ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv'])
-                                    ->disk('public')
-                                    ->directory('village-stats-excel')
-                                    ->visibility('public')
-                                    ->deletable(true)
-                                    ->downloadable()
-                                    ->openable(),
                             ]),
 
                         Grid::make(1)
@@ -177,15 +132,6 @@ class VillageStatForm
                                 TextInput::make('data.occ_pns')->label('PNS')->numeric()->minValue(0),
                                 TextInput::make('data.occ_buruh')->label('Buruh')->numeric()->minValue(0),
                                 TextInput::make('data.occ_lainnya')->label('Lainnya')->numeric()->minValue(0),
-                                FileUpload::make('file_path')
-                                    ->label('Upload File Excel / CSV Statistik')
-                                    ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv'])
-                                    ->disk('public')
-                                    ->directory('village-stats-excel')
-                                    ->visibility('public')
-                                    ->deletable(true)
-                                    ->downloadable()
-                                    ->openable(),
                             ]),
 
                         Grid::make(1)
@@ -196,28 +142,12 @@ class VillageStatForm
                                 TextInput::make('data.religion_katolik')->label('Katolik'),
                                 TextInput::make('data.religion_hindu')->label('Hindu'),
                                 TextInput::make('data.religion_buddha')->label('Buddha'),
-                                FileUpload::make('file_path')
-                                    ->label('Upload File Excel / CSV Statistik')
-                                    ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv'])
-                                    ->disk('public')
-                                    ->directory('village-stats-excel')
-                                    ->visibility('public')
-                                    ->deletable(true)
-                                    ->downloadable()
-                                    ->openable(),
                             ]),
                             
                         // DEFAULT FALLBACK FOR ANY CATEGORY THAT DOESN'T HAVE A SPECIFIC FORM
                         Grid::make(1)
                             ->visible(fn (Get $get) => !in_array($get('category'), ['informasi_umum', 'wilayah', 'penduduk', 'usia', 'pendidikan', 'pekerjaan', 'agama', null]))
                             ->schema([
-                                FileUpload::make('file_path')
-                                    ->label('Upload File Excel / CSV Statistik')
-                                    ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv'])
-                                    ->directory('village-stats-excel')
-                                    ->deletable(true)
-                                    ->downloadable()
-                                    ->openable(),
                             ]),
                     ]),
             ]);
