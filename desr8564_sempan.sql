@@ -18,14 +18,14 @@
 DROP TABLE IF EXISTS `berita`;
 CREATE TABLE IF NOT EXISTS `berita` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `judul` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `konten` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `kategori` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'umum',
-  `gambar` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `penulis` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Admin Desa',
+  `judul` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slug` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `konten` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `kategori` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'umum',
+  `gambar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `penulis` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Admin Desa',
   `tanggal_publikasi` date NOT NULL,
-  `status` enum('draft','published') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'draft',
+  `status` enum('draft','published') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'draft',
   `views_count` int NOT NULL DEFAULT '0',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS `berita` (
   KEY `berita_tanggal_publikasi_index` (`tanggal_publikasi`)
 ) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.berita: ~28 rows (approximately)
+-- Dumping data for table desr8564_sempan.berita: ~2 rows (approximately)
 DELETE FROM `berita`;
 INSERT INTO `berita` (`id`, `judul`, `slug`, `konten`, `kategori`, `gambar`, `penulis`, `tanggal_publikasi`, `status`, `views_count`, `created_at`, `updated_at`) VALUES
 	(1, 'Penyaluran Bantuan Langsung Tunai (BLT) Dana Desa Bulan Desember 2025', 'penyaluran-bantuan-langsung-tunai-blt-dana-desa-bulan-desember-2025', 'Pemerintah Desa Sempan telah menyalurkan Bantuan Langsung Tunai (BLT) Dana Desa untuk bulan Desember 2025. Penyaluran ini dilaksanakan di Balai Desa Sempan dan dihadiri oleh Kepala Desa, Perangkat Desa, BPD, dan masyarakat penerima manfaat. \n\n                Kepala Desa Sempan dalam sambutannya menyampaikan bahwa BLT Dana Desa ini diharapkan dapat membantu meringankan beban ekonomi masyarakat yang kurang mampu. "Kami berharap bantuan ini dapat dimanfaatkan sebaik-baiknya untuk kebutuhan sehari-hari," ujarnya.\n\n                Proses penyaluran berjalan dengan lancar dan tertib. Setiap Keluarga Penerima Manfaat (KPM) menerima bantuan tunai sesuai dengan ketentuan yang berlaku. Pemerintah Desa berkomitmen untuk terus transparan dan akuntabel dalam pengelolaan Dana Desa demi kesejahteraan masyarakat.', 'Pemerintahan', NULL, 'Admin Desa', '2025-12-14', 'published', 407, '2025-12-15 19:19:24', '2026-08-10 18:16:34'),
@@ -71,8 +71,8 @@ INSERT INTO `berita` (`id`, `judul`, `slug`, `konten`, `kategori`, `gambar`, `pe
 -- Dumping structure for table desr8564_sempan.cache
 DROP TABLE IF EXISTS `cache`;
 CREATE TABLE IF NOT EXISTS `cache` (
-  `key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `value` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `expiration` int NOT NULL,
   PRIMARY KEY (`key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -81,13 +81,15 @@ CREATE TABLE IF NOT EXISTS `cache` (
 DELETE FROM `cache`;
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
 	('sempan-cache-da4b9237bacccdf19c0760cab7aec4a8359010b0', 'i:1;', 1786432458),
-	('sempan-cache-da4b9237bacccdf19c0760cab7aec4a8359010b0:timer', 'i:1786432458;', 1786432458);
+	('sempan-cache-da4b9237bacccdf19c0760cab7aec4a8359010b0:timer', 'i:1786432458;', 1786432458),
+	('sempan-cache-livewire-rate-limiter:16d36dff9abd246c67dfac3e63b993a169af77e6', 'i:1;', 1786470563),
+	('sempan-cache-livewire-rate-limiter:16d36dff9abd246c67dfac3e63b993a169af77e6:timer', 'i:1786470563;', 1786470563);
 
 -- Dumping structure for table desr8564_sempan.cache_locks
 DROP TABLE IF EXISTS `cache_locks`;
 CREATE TABLE IF NOT EXISTS `cache_locks` (
-  `key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `owner` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `owner` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `expiration` int NOT NULL,
   PRIMARY KEY (`key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -99,11 +101,11 @@ DELETE FROM `cache_locks`;
 DROP TABLE IF EXISTS `dokumen_ppid`;
 CREATE TABLE IF NOT EXISTS `dokumen_ppid` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `nama_dokumen` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `deskripsi` text COLLATE utf8mb4_unicode_ci,
-  `kategori` enum('peraturan','keuangan','perencanaan','lainnya') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'lainnya',
-  `file_path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `file_type` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nama_dokumen` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `deskripsi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `kategori` enum('peraturan','keuangan','perencanaan','lainnya') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'lainnya',
+  `file_path` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `file_type` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `file_size` int NOT NULL,
   `downloads_count` int NOT NULL DEFAULT '0',
   `tanggal_upload` date NOT NULL,
@@ -121,11 +123,11 @@ DELETE FROM `dokumen_ppid`;
 DROP TABLE IF EXISTS `failed_jobs`;
 CREATE TABLE IF NOT EXISTS `failed_jobs` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `uuid` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `connection` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `queue` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `exception` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uuid` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `connection` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `queue` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `exception` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `failed_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`)
@@ -138,10 +140,10 @@ DELETE FROM `failed_jobs`;
 DROP TABLE IF EXISTS `galleries`;
 CREATE TABLE IF NOT EXISTS `galleries` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `image_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `category` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci,
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `category` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `sort_order` int NOT NULL DEFAULT '0',
   `created_at` timestamp NULL DEFAULT NULL,
@@ -164,9 +166,9 @@ INSERT INTO `galleries` (`id`, `title`, `image_url`, `category`, `description`, 
 DROP TABLE IF EXISTS `infographics`;
 CREATE TABLE IF NOT EXISTS `infographics` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `hero_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `hero_subtitle` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `hero_image_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `hero_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `hero_subtitle` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `hero_image_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `population_total` int unsigned DEFAULT NULL,
   `male_total` int unsigned DEFAULT NULL,
   `female_total` int unsigned DEFAULT NULL,
@@ -219,17 +221,17 @@ CREATE TABLE IF NOT EXISTS `infographics` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.infographics: ~1 rows (approximately)
+-- Dumping data for table desr8564_sempan.infographics: ~0 rows (approximately)
 DELETE FROM `infographics`;
 INSERT INTO `infographics` (`id`, `hero_title`, `hero_subtitle`, `hero_image_url`, `population_total`, `male_total`, `female_total`, `households_total`, `avg_people_per_household`, `area_total`, `area_sawah`, `area_lainnya`, `dusun_total`, `rw_total`, `rt_total`, `age_0_14`, `age_15_64`, `age_65_plus`, `edu_sd`, `edu_smp`, `edu_sma`, `edu_d3`, `edu_s1`, `edu_s2_s3`, `occ_petani`, `occ_wiraswasta`, `occ_pns`, `occ_buruh`, `occ_lainnya`, `religion_islam`, `religion_kristen`, `religion_katolik`, `religion_hindu`, `religion_buddha`, `status_belum_kawin`, `status_kawin`, `status_cerai_hidup`, `status_cerai_mati`, `blood_a`, `blood_b`, `blood_ab`, `blood_o`, `blood_unknown`, `fac_school`, `fac_puskesmas`, `fac_masjid`, `fac_toko`, `fac_lapangan`, `fac_perpustakaan`, `fac_pasar`, `fac_balai_desa`, `created_at`, `updated_at`) VALUES
-	(1, 'Infografis Desa Sempan', 'Data dan Statistik Desa dalam Bentuk Visual', NULL, 5420, 2750, 2670, 1250, 4.3, 5360, 3850, 967, 4, 0, 8, 1200, 3800, 420, 1850, 1420, 1350, 320, 420, 60, 2150, 980, 420, 850, 1020, 5200, 150, 50, 10, 10, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 4, 1, 7, 45, 2, 1, 1, 1, '2025-12-15 19:41:12', '2025-12-23 00:10:03');
+	(1, 'Infografis Desa Sempan', 'Data dan Statistik Desa dalam Bentuk Visual', NULL, 5420, 2750, 2670, 1250, 4.3, 5360, 3850, 967, 5, 0, 9, 8216, 3800, 420, 2155, 1322, 3023, 320, 420, 60, 303, 161, 246, 850, 818, 11629, 4, 50, 10, 10, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 4, 1, 7, 45, 2, 1, 1, 1, '2025-12-15 19:41:12', '2026-08-11 23:49:25');
 
 -- Dumping structure for table desr8564_sempan.jobs
 DROP TABLE IF EXISTS `jobs`;
 CREATE TABLE IF NOT EXISTS `jobs` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `queue` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `queue` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `attempts` tinyint unsigned NOT NULL,
   `reserved_at` int unsigned DEFAULT NULL,
   `available_at` int unsigned NOT NULL,
@@ -244,13 +246,13 @@ DELETE FROM `jobs`;
 -- Dumping structure for table desr8564_sempan.job_batches
 DROP TABLE IF EXISTS `job_batches`;
 CREATE TABLE IF NOT EXISTS `job_batches` (
-  `id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `total_jobs` int NOT NULL,
   `pending_jobs` int NOT NULL,
   `failed_jobs` int NOT NULL,
-  `failed_job_ids` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `options` mediumtext COLLATE utf8mb4_unicode_ci,
+  `failed_job_ids` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `options` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `cancelled_at` int DEFAULT NULL,
   `created_at` int NOT NULL,
   `finished_at` int DEFAULT NULL,
@@ -264,51 +266,56 @@ DELETE FROM `job_batches`;
 DROP TABLE IF EXISTS `kategori_statistiks`;
 CREATE TABLE IF NOT EXISTS `kategori_statistiks` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `nama` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slug` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nama` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sumber` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `order` int NOT NULL DEFAULT '0',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `kategori_statistiks_slug_unique` (`slug`)
-) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.kategori_statistiks: ~24 rows (approximately)
+-- Dumping data for table desr8564_sempan.kategori_statistiks: ~28 rows (approximately)
 DELETE FROM `kategori_statistiks`;
-INSERT INTO `kategori_statistiks` (`id`, `slug`, `nama`, `order`, `created_at`, `updated_at`) VALUES
-	(1, 'penduduk', 'Penduduk', 1, NULL, NULL),
-	(2, 'wilayah', 'Wilayah (Dusun / RT)', 2, NULL, NULL),
-	(3, 'usia', 'Kelompok Usia', 3, NULL, NULL),
-	(4, 'pendidikan', 'Tingkat Pendidikan', 4, NULL, NULL),
-	(5, 'pekerjaan', 'Pekerjaan', 5, NULL, NULL),
-	(6, 'agama', 'Agama', 6, NULL, NULL),
-	(7, 'kewarganegaraan', 'Kewarganegaraan', 7, NULL, NULL),
-	(8, 'cacat', 'Cacat Mental & Fisik', 8, NULL, NULL),
-	(9, 'tenaga_kerja', 'Tenaga Kerja', 9, NULL, NULL),
-	(10, 'lembaga_ekonomi', 'Ekonomi / Lembaga Ekonomi', 10, NULL, NULL),
-	(11, 'kesehatan', 'Kesehatan & Gizi (Balita, Stunting, Ibu Hamil)', 11, NULL, NULL),
-	(12, 'kemiskinan', 'Kemiskinan & Kesejahteraan', 12, NULL, NULL),
-	(13, 'perumahan', 'Perumahan (Jenis Atap, Dinding, Lantai)', 13, NULL, NULL),
-	(14, 'pertanian', 'Pertanian & Perkebunan', 14, NULL, NULL),
-	(15, 'peternakan', 'Peternakan & Perikanan', 15, NULL, NULL),
-	(16, 'pariwisata', 'Pariwisata (Destinasi Wisata)', 16, NULL, NULL),
-	(17, 'bencana_alam', 'Bencana Alam', 17, NULL, NULL),
-	(18, 'keamanan', 'Keamanan & Ketertiban', 18, NULL, NULL),
-	(19, 'keagamaan', 'Fasilitas Keagamaan', 19, NULL, NULL),
-	(20, 'infrastruktur', 'Infrastruktur Jalan', 20, NULL, NULL),
-	(21, 'sosial', 'Kesejahteraan Sosial (Panti, Disabilitas)', 21, NULL, NULL),
-	(22, 'umkm', 'UMKM (Usaha Mikro Kecil dan Menengah)', 22, NULL, NULL),
-	(23, 'fasilitas_pendidikan', 'Fasilitas Pendidikan', 23, NULL, NULL),
-	(24, 'fasilitas_kesehatan', 'Fasilitas Kesehatan', 24, NULL, NULL);
+INSERT INTO `kategori_statistiks` (`id`, `slug`, `nama`, `sumber`, `order`, `created_at`, `updated_at`) VALUES
+	(1, 'jumlah_rt_per_dusun', 'Jumlah Rukun Tetangga Berdasarkan Dusun', 'Profil Desa Sempan Tahun 2025', 1, '2026-08-12 08:58:23', '2026-08-12 08:58:23'),
+	(2, 'nama_rt_per_dusun', 'Nama Rukun Tetangga di Desa', 'Profil Desa Sempan Tahun 2025', 2, '2026-08-12 08:58:23', '2026-08-12 08:58:23'),
+	(3, 'penggunaan_lahan', 'Luas Wilayah Menurut Penggunaan', 'Profil Desa Sempan Tahun 2025', 3, '2026-08-12 08:58:23', '2026-08-12 08:58:23'),
+	(4, 'penduduk_jenis_kelamin', 'Jumlah Penduduk Menurut Jenis Kelamin', 'Profil Desa Sempan Tahun 2025', 4, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(5, 'penduduk_interval_umur', 'Jumlah Penduduk Menurut Interval Umur', 'Profil Desa Sempan Tahun 2025', 5, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(6, 'penduduk_agama', 'Jumlah Penduduk Menurut Agama', 'Profil Desa Sempan Tahun 2025', 6, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(7, 'angkatan_kerja', 'Jumlah Penduduk Angkatan Kerja', 'Profil Desa Sempan Tahun 2025', 7, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(8, 'status_pekerjaan_dusun', 'Status Pekerjaan Penduduk Usia Kerja (per Dusun)', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 8, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(9, 'status_perkawinan_dusun', 'Status Perkawinan Penduduk (per Dusun)', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 9, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(10, 'kesejahteraan_keluarga', 'Jumlah Kepala Keluarga Menurut Kesejahteraan Keluarga', 'Profil Desa Sempan Tahun 2025', 10, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(11, 'tingkat_pendidikan', 'Jumlah Penduduk Menurut Tingkat Pendidikan', 'Profil Desa Sempan Tahun 2025', 11, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(12, 'sarana_pendidikan', 'Jumlah Sarana Prasarana Pendidikan', 'Profil Desa Sempan Tahun 2025', 12, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(13, 'prasarana_kesehatan', 'Jumlah Prasarana dan Sarana Kesehatan', 'Profil Desa Sempan Tahun 2025', 13, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(14, 'mata_pencaharian', 'Jumlah Penduduk Menurut Mata Pencaharian', 'Profil Desa Sempan Tahun 2025', 14, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(15, 'sektor_usaha', 'Jumlah Keluarga Menurut Sektor Usaha', 'Profil Desa Sempan Tahun 2025', 15, '2026-08-12 08:58:24', '2026-08-12 08:58:24'),
+	(16, 'komoditas_tanaman_pangan', 'Luas dan Produktivitas Tanaman Pangan Menurut Komoditas', 'Profil Desa Sempan Tahun 2025', 16, '2026-08-12 08:58:25', '2026-08-12 08:58:25'),
+	(17, 'lembaga_kemasyarakatan', 'Jumlah Lembaga Kemasyarakatan', 'Profil Desa Sempan Tahun 2025', 17, '2026-08-12 08:58:25', '2026-08-12 08:58:25'),
+	(18, 'prasarana_air_bersih_sanitasi', 'Jumlah Prasarana Air Bersih dan Sanitasi', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 18, '2026-08-12 08:58:25', '2026-08-12 08:58:25'),
+	(19, 'prasarana_energi_penerangan', 'Jumlah Prasarana Energi dan Penerangan', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 19, '2026-08-12 08:58:25', '2026-08-12 08:58:25'),
+	(20, 'status_hunian_dusun', 'Jumlah Keluarga Berdasarkan Akses Hunian Layak (per Dusun)', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 20, '2026-08-12 08:58:25', '2026-08-12 08:58:25'),
+	(21, 'status_kepemilikan_rumah_dusun', 'Jumlah Keluarga Berdasarkan Status Kepemilikan Rumah (per Dusun)', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 21, '2026-08-12 08:58:25', '2026-08-12 08:58:25'),
+	(22, 'bahan_atap_rumah_dusun', 'Jumlah Keluarga Berdasarkan Bahan Atap Rumah (per Dusun)', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 22, '2026-08-12 08:58:25', '2026-08-12 08:58:25'),
+	(23, 'bahan_dinding_rumah_dusun', 'Jumlah Keluarga Berdasarkan Bahan Dinding Rumah (per Dusun)', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 23, '2026-08-12 08:58:25', '2026-08-12 08:58:25'),
+	(24, 'bahan_lantai_rumah_dusun', 'Jumlah Keluarga Berdasarkan Bahan Lantai Rumah (per Dusun)', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 24, '2026-08-12 08:58:25', '2026-08-12 08:58:25'),
+	(25, 'sumber_air_minum_dusun', 'Jumlah Keluarga Berdasarkan Sumber Air Minum Utama (per Dusun)', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 25, '2026-08-12 08:58:25', '2026-08-12 08:58:25'),
+	(26, 'ketersediaan_jamban_dusun', 'Jumlah Keluarga Berdasarkan Ketersediaan Jamban (per Dusun)', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 26, '2026-08-12 08:58:26', '2026-08-12 08:58:26'),
+	(27, 'fasilitas_toilet_dusun', 'Jumlah Keluarga Berdasarkan Fasilitas Toilet (per Dusun)', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 27, '2026-08-12 08:58:26', '2026-08-12 08:58:26'),
+	(28, 'fasilitas_pembuangan_tinja_dusun', 'Jumlah Keluarga Berdasarkan Fasilitas Pembuangan Tinja (per Dusun)', 'Pendataan Lengkap Perumahan Desa Sempan Tahun 2026', 28, '2026-08-12 08:58:26', '2026-08-12 08:58:26');
 
 -- Dumping structure for table desr8564_sempan.migrations
 DROP TABLE IF EXISTS `migrations`;
 CREATE TABLE IF NOT EXISTS `migrations` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `migration` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table desr8564_sempan.migrations: ~30 rows (approximately)
 DELETE FROM `migrations`;
@@ -342,13 +349,15 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 	(27, '2026_08_11_040000_add_file_path_to_village_stats_table', 14),
 	(28, '2026_08_11_042057_restructure_village_stats_table', 15),
 	(29, '2026_08_11_043414_add_year_to_village_stats_table', 16),
-	(30, '2026_08_11_070136_modify_unique_constraint_on_village_stats', 17);
+	(30, '2026_08_11_070136_modify_unique_constraint_on_village_stats', 17),
+	(31, '2026_08_12_000000_add_extra_data_to_statistik_kependudukans_table', 18),
+	(32, '2026_08_12_064653_add_extra_data_to_statistik_kependudukans_table', 19);
 
 -- Dumping structure for table desr8564_sempan.password_reset_tokens
 DROP TABLE IF EXISTS `password_reset_tokens`;
 CREATE TABLE IF NOT EXISTS `password_reset_tokens` (
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -360,10 +369,10 @@ DELETE FROM `password_reset_tokens`;
 DROP TABLE IF EXISTS `public_documents`;
 CREATE TABLE IF NOT EXISTS `public_documents` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci,
-  `category` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `file_path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `category` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `file_path` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `published_date` date NOT NULL,
   `download_count` int NOT NULL DEFAULT '0',
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
@@ -383,12 +392,12 @@ INSERT INTO `public_documents` (`id`, `title`, `description`, `category`, `file_
 DROP TABLE IF EXISTS `publikasi_desa_cantiks`;
 CREATE TABLE IF NOT EXISTS `publikasi_desa_cantiks` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `judul` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cover` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `judul` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cover` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `jadwal_rilis` date DEFAULT NULL,
-  `status_rilis` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Sudah Rilis',
-  `file_publikasi` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `deskripsi` text COLLATE utf8mb4_unicode_ci,
+  `status_rilis` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Sudah Rilis',
+  `file_publikasi` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `deskripsi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `download_count` int NOT NULL DEFAULT '0',
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` timestamp NULL DEFAULT NULL,
@@ -405,48 +414,50 @@ INSERT INTO `publikasi_desa_cantiks` (`id`, `judul`, `cover`, `jadwal_rilis`, `s
 -- Dumping structure for table desr8564_sempan.sessions
 DROP TABLE IF EXISTS `sessions`;
 CREATE TABLE IF NOT EXISTS `sessions` (
-  `id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `user_id` bigint unsigned DEFAULT NULL,
-  `ip_address` varchar(45) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_agent` text COLLATE utf8mb4_unicode_ci,
-  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_address` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_agent` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `last_activity` int NOT NULL,
   PRIMARY KEY (`id`),
   KEY `sessions_user_id_index` (`user_id`),
   KEY `sessions_last_activity_index` (`last_activity`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.sessions: ~1 rows (approximately)
+-- Dumping data for table desr8564_sempan.sessions: ~0 rows (approximately)
 DELETE FROM `sessions`;
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-	('E1zlk3TAYE6Y8sTNXYM8UPL668Uo2oLBr2lf9hmu', 2, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36', 'YTo4OntzOjY6Il90b2tlbiI7czo0MDoicjJJdXRDZXFyclRac3ptbVdqVDFRWGJ4b3NocTJ1UmRncFRSZXBaTiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6NDE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hZG1pbi92aWxsYWdlLXN0YXRzIjtzOjU6InJvdXRlIjtzOjQ0OiJmaWxhbWVudC5hZG1pbi5yZXNvdXJjZXMudmlsbGFnZS1zdGF0cy5pbmRleCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6MzoidXJsIjthOjA6e31zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToyO3M6MTc6InBhc3N3b3JkX2hhc2hfd2ViIjtzOjYwOiIkMnkkMTIkWkVTWWc4NHhHNkRTM3ljTXhkZENYdU1pb21hUVRaNVBmQnNLM3FNekZPRmk1V2p0eDgueEMiO3M6NjoidGFibGVzIjthOjk6e3M6NDA6IjZiZmVjNjdjMWFmN2UxODg3MjZjMGY3ODg0OTRlYWIwX2NvbHVtbnMiO2E6NDp7aTowO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjg6ImNhdGVnb3J5IjtzOjU6ImxhYmVsIjtzOjEzOiJLYXRlZ29yaSBEYXRhIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6MTthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czo0OiJ5ZWFyIjtzOjU6ImxhYmVsIjtzOjU6IlRhaHVuIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6MjthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czo5OiJmaWxlX3BhdGgiO3M6NToibGFiZWwiO3M6MTA6IkZpbGUgRXhjZWwiO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjoxO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjowO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7Tjt9aTozO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjEwOiJjcmVhdGVkX2F0IjtzOjU6ImxhYmVsIjtzOjY6IkRpYnVhdCI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjA7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjE7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtiOjE7fX1zOjQwOiI4ZDc3MDkxMzVhNzM1NjI1MGQyMjZhMzQwNTk2YmFkNF9jb2x1bW5zIjthOjc6e2k6MDthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czoxNDoiaGVyb19pbWFnZV91cmwiO3M6NToibGFiZWwiO3M6NjoiR2FtYmFyIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6MTthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czoxMDoiaGVyb190aXRsZSI7czo1OiJsYWJlbCI7czo1OiJKdWR1bCI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjI7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6MTY6InBvcHVsYXRpb25fdG90YWwiO3M6NToibGFiZWwiO3M6ODoiUGVuZHVkdWsiO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjoxO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjowO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7Tjt9aTozO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjE2OiJob3VzZWhvbGRzX3RvdGFsIjtzOjU6ImxhYmVsIjtzOjI6IktLIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6NDthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czoxMDoiYXJlYV90b3RhbCI7czo1OiJsYWJlbCI7czo5OiJMdWFzIChIYSkiO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjoxO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjowO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7Tjt9aTo1O2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjExOiJkdXN1bl90b3RhbCI7czo1OiJsYWJlbCI7czo1OiJEdXN1biI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjY7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6MTA6InVwZGF0ZWRfYXQiO3M6NToibGFiZWwiO3M6MTA6IlVwZGF0ZWQgYXQiO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjowO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjoxO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7YjoxO319czo0MToiNmJmZWM2N2MxYWY3ZTE4ODcyNmMwZjc4ODQ5NGVhYjBfcGVyX3BhZ2UiO3M6MjoiNTAiO3M6NDA6ImIyZWJlZTZhZTkzNDM4ZmI2ZDdjNDViYzAyNGU5ZDFiX2NvbHVtbnMiO2E6ODp7aTowO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjU6ImNvdmVyIjtzOjU6ImxhYmVsIjtzOjU6IkNvdmVyIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6MTthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czo1OiJqdWR1bCI7czo1OiJsYWJlbCI7czoxNToiSnVkdWwgUHVibGlrYXNpIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6MjthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czoxMjoiamFkd2FsX3JpbGlzIjtzOjU6ImxhYmVsIjtzOjEyOiJKYWR3YWwgUmlsaXMiO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjoxO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjowO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7Tjt9aTozO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjEyOiJzdGF0dXNfcmlsaXMiO3M6NToibGFiZWwiO3M6MTI6IlN0YXR1cyBSaWxpcyI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjQ7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6MTQ6ImZpbGVfcHVibGlrYXNpIjtzOjU6ImxhYmVsIjtzOjE0OiJGaWxlIFB1Ymxpa2FzaSI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjU7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6OToiaXNfYWN0aXZlIjtzOjU6ImxhYmVsIjtzOjU6IkFrdGlmIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6NjthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czoxNDoiZG93bmxvYWRfY291bnQiO3M6NToibGFiZWwiO3M6NzoiVW5kdWhhbiI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjc7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6MTA6ImNyZWF0ZWRfYXQiO3M6NToibGFiZWwiO3M6MTA6IkNyZWF0ZWQgYXQiO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjowO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjoxO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7YjoxO319czo0MDoiNzljZTI2OTFlMTk5MmU4YTU5MzUwNDc2NTg5NjgwZDVfY29sdW1ucyI7YTozOntpOjA7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6NToidGFodW4iO3M6NToibGFiZWwiO3M6NToiVGFodW4iO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjoxO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjowO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7Tjt9aToxO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjEzOiJrYXRlZ29yaV9zbHVnIjtzOjU6ImxhYmVsIjtzOjg6IkthdGVnb3JpIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6MjthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czoxMDoiY3JlYXRlZF9hdCI7czo1OiJsYWJlbCI7czoxMzoiRGl1cGxvYWQgUGFkYSI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO319czo0MDoiOGU4MWRkNDMyNTgyMjg3YTIzM2QxZDY0MWIwYWI5MGVfY29sdW1ucyI7YTozOntpOjA7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6NDoibmFtYSI7czo1OiJsYWJlbCI7czo0OiJOYW1hIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6MTthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czo0OiJzbHVnIjtzOjU6ImxhYmVsIjtzOjQ6IlNsdWciO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjoxO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjowO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7Tjt9aToyO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjU6Im9yZGVyIjtzOjU6ImxhYmVsIjtzOjU6Ik9yZGVyIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fX1zOjQwOiIyNDI2MGY4MzdmYmVmZGNlMzE3NTE5MWZlYWI0ODAyNF9jb2x1bW5zIjthOjY6e2k6MDthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czo1OiJ0YWh1biI7czo1OiJsYWJlbCI7czo1OiJUYWh1biI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjE7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6ODoia2F0ZWdvcmkiO3M6NToibGFiZWwiO3M6ODoiS2F0ZWdvcmkiO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjoxO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjowO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7Tjt9aToyO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjU6ImxhYmVsIjtzOjU6ImxhYmVsIjtzOjE3OiJOYW1hIEl0ZW0gLyBMYWJlbCI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjM7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6MTE6Imp1bWxhaF9sYWtpIjtzOjU6ImxhYmVsIjtzOjk6Ikxha2ktbGFraSI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjQ7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6MTY6Imp1bWxhaF9wZXJlbXB1YW4iO3M6NToibGFiZWwiO3M6OToiUGVyZW1wdWFuIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6NTthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czoxMjoianVtbGFoX3RvdGFsIjtzOjU6ImxhYmVsIjtzOjEyOiJUb3RhbCAvIFVuaXQiO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjoxO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjowO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7Tjt9fXM6NDA6IjY2ZTUwNjViODEwODVlZmRlMDEwNjM5MTY1YjQ3MTlmX2NvbHVtbnMiO2E6Njp7aTowO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjU6InRpdGxlIjtzOjU6ImxhYmVsIjtzOjEzOiJKdWR1bCBEb2t1bWVuIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6MTthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czo4OiJjYXRlZ29yeSI7czo1OiJsYWJlbCI7czo4OiJLYXRlZ29yaSI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjI7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6MTQ6InB1Ymxpc2hlZF9kYXRlIjtzOjU6ImxhYmVsIjtzOjE3OiJUYW5nZ2FsIFB1Ymxpa2FzaSI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjM7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6OToiaXNfYWN0aXZlIjtzOjU6ImxhYmVsIjtzOjU6IkFrdGlmIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6NDthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czoxNDoiZG93bmxvYWRfY291bnQiO3M6NToibGFiZWwiO3M6NzoiVW5kdWhhbiI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjU7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6MTA6ImNyZWF0ZWRfYXQiO3M6NToibGFiZWwiO3M6MTA6IkNyZWF0ZWQgYXQiO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjowO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjoxO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7YjoxO319czo0MToiOGU4MWRkNDMyNTgyMjg3YTIzM2QxZDY0MWIwYWI5MGVfcGVyX3BhZ2UiO3M6MjoiNTAiO31zOjg6ImZpbGFtZW50IjthOjA6e319', 1786432411);
+	('3nArc2hFYrML2pZty0GKxtxXgxkvUaBM03yVWNn3', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiVkF0RzdCWFp0NkJmYnJuOHk1bHRYOVZoU1dsNHo0aGVuUlJEeElYaiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7czo0OiJob21lIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1786470492),
+	('EBdBrqBqXkKWAU5HWNp3PmYPZwHXbG63giJXYEJA', 2, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36', 'YTo3OntzOjY6Il90b2tlbiI7czo0MDoiMjM0c3ZXUlNRWEtyaTk4MmlPaUZXUk9zWDJIOHRLZUVKZHFDM1JxZyI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjcwOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvc3RhdGlzdGlrLWtlcGVuZHVkdWthbj9rYXRlZ29yaT1jYWNhdCZ0YWh1bj0yMDI1IjtzOjU6InJvdXRlIjtzOjIyOiJzdGF0aXN0aWsua2VwZW5kdWR1a2FuIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MjtzOjE3OiJwYXNzd29yZF9oYXNoX3dlYiI7czo2MDoiJDJ5JDEyJFpFU1lnODR4RzZEUzN5Y014ZGRDWHVNaW9tYVFUWjVQZkJzSzNxTXpGT0ZpNVdqdHg4LnhDIjtzOjY6InRhYmxlcyI7YToyOntzOjQwOiI2YmZlYzY3YzFhZjdlMTg4NzI2YzBmNzg4NDk0ZWFiMF9jb2x1bW5zIjthOjQ6e2k6MDthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czo4OiJjYXRlZ29yeSI7czo1OiJsYWJlbCI7czoxMzoiS2F0ZWdvcmkgRGF0YSI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjE7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6NDoieWVhciI7czo1OiJsYWJlbCI7czo1OiJUYWh1biI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjI7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6OToiZmlsZV9wYXRoIjtzOjU6ImxhYmVsIjtzOjEwOiJGaWxlIEV4Y2VsIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6MzthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czoxMDoiY3JlYXRlZF9hdCI7czo1OiJsYWJlbCI7czo2OiJEaWJ1YXQiO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjowO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjoxO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7YjoxO319czo0MToiNmJmZWM2N2MxYWY3ZTE4ODcyNmMwZjc4ODQ5NGVhYjBfcGVyX3BhZ2UiO3M6MjoiMjUiO319', 1786472597),
+	('SuoePtvtzgutAjvV8AQMu9Uuka3QohJBqnI5l7pX', 2, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36', 'YTo3OntzOjY6Il90b2tlbiI7czo0MDoidUdLSXYwQ0Y4aHJYeENmMjF5TlkxYXFhdzZkeWIxMnZNSk8zVmdMYSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6NDc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hZG1pbi9rYXRlZ29yaS1zdGF0aXN0aWtzIjtzOjU6InJvdXRlIjtzOjUwOiJmaWxhbWVudC5hZG1pbi5yZXNvdXJjZXMua2F0ZWdvcmktc3RhdGlzdGlrcy5pbmRleCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjI7czoxNzoicGFzc3dvcmRfaGFzaF93ZWIiO3M6NjA6IiQyeSQxMiRaRVNZZzg0eEc2RFMzeWNNeGRkQ1h1TWlvbWFRVFo1UGZCc0szcU16Rk9GaTVXanR4OC54QyI7czo2OiJ0YWJsZXMiO2E6Mzp7czo0MDoiNmJmZWM2N2MxYWY3ZTE4ODcyNmMwZjc4ODQ5NGVhYjBfY29sdW1ucyI7YTo0OntpOjA7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6ODoiY2F0ZWdvcnkiO3M6NToibGFiZWwiO3M6MTM6IkthdGVnb3JpIERhdGEiO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjoxO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjowO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7Tjt9aToxO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjQ6InllYXIiO3M6NToibGFiZWwiO3M6NToiVGFodW4iO3M6ODoiaXNIaWRkZW4iO2I6MDtzOjk6ImlzVG9nZ2xlZCI7YjoxO3M6MTI6ImlzVG9nZ2xlYWJsZSI7YjowO3M6MjQ6ImlzVG9nZ2xlZEhpZGRlbkJ5RGVmYXVsdCI7Tjt9aToyO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjk6ImZpbGVfcGF0aCI7czo1OiJsYWJlbCI7czoxMDoiRmlsZSBFeGNlbCI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjM7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6MTA6ImNyZWF0ZWRfYXQiO3M6NToibGFiZWwiO3M6NjoiRGlidWF0IjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MDtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MTtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO2I6MTt9fXM6NDA6IjhlODFkZDQzMjU4MjI4N2EyMzNkMWQ2NDFiMGFiOTBlX2NvbHVtbnMiO2E6Mzp7aTowO2E6Nzp7czo0OiJ0eXBlIjtzOjY6ImNvbHVtbiI7czo0OiJuYW1lIjtzOjQ6Im5hbWEiO3M6NToibGFiZWwiO3M6NDoiTmFtYSI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO31pOjE7YTo3OntzOjQ6InR5cGUiO3M6NjoiY29sdW1uIjtzOjQ6Im5hbWUiO3M6NDoic2x1ZyI7czo1OiJsYWJlbCI7czo0OiJTbHVnIjtzOjg6ImlzSGlkZGVuIjtiOjA7czo5OiJpc1RvZ2dsZWQiO2I6MTtzOjEyOiJpc1RvZ2dsZWFibGUiO2I6MDtzOjI0OiJpc1RvZ2dsZWRIaWRkZW5CeURlZmF1bHQiO047fWk6MjthOjc6e3M6NDoidHlwZSI7czo2OiJjb2x1bW4iO3M6NDoibmFtZSI7czo1OiJvcmRlciI7czo1OiJsYWJlbCI7czo1OiJPcmRlciI7czo4OiJpc0hpZGRlbiI7YjowO3M6OToiaXNUb2dnbGVkIjtiOjE7czoxMjoiaXNUb2dnbGVhYmxlIjtiOjA7czoyNDoiaXNUb2dnbGVkSGlkZGVuQnlEZWZhdWx0IjtOO319czo0MToiOGU4MWRkNDMyNTgyMjg3YTIzM2QxZDY0MWIwYWI5MGVfcGVyX3BhZ2UiO3M6MjoiNTAiO31zOjg6ImZpbGFtZW50IjthOjA6e319', 1786521479);
 
 -- Dumping structure for table desr8564_sempan.site_settings
 DROP TABLE IF EXISTS `site_settings`;
 CREATE TABLE IF NOT EXISTS `site_settings` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `site_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Desa Sempan',
-  `site_logo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `site_description` text COLLATE utf8mb4_unicode_ci,
-  `facebook_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `instagram_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `whatsapp_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `twitter_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `youtube_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `phone` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `address` text COLLATE utf8mb4_unicode_ci,
-  `working_hours_monday_thursday` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '08:00 - 15:00 WIB',
-  `working_hours_friday` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '08:00 - 11:00 WIB',
-  `working_hours_saturday_sunday` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Tutup',
-  `copyright_year` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '2024',
-  `copyright_text` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Desa Sempan. All Rights Reserved.',
+  `site_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Desa Sempan',
+  `site_logo` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `site_description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `facebook_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `instagram_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `whatsapp_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `twitter_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `youtube_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `phone` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `working_hours_monday_thursday` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '08:00 - 15:00 WIB',
+  `working_hours_friday` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '08:00 - 11:00 WIB',
+  `working_hours_saturday_sunday` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Tutup',
+  `copyright_year` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '2024',
+  `copyright_text` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Desa Sempan. All Rights Reserved.',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.site_settings: ~1 rows (approximately)
+-- Dumping data for table desr8564_sempan.site_settings: ~0 rows (approximately)
 DELETE FROM `site_settings`;
 INSERT INTO `site_settings` (`id`, `site_name`, `site_logo`, `site_description`, `facebook_url`, `instagram_url`, `whatsapp_url`, `twitter_url`, `youtube_url`, `email`, `phone`, `address`, `working_hours_monday_thursday`, `working_hours_friday`, `working_hours_saturday_sunday`, `copyright_year`, `copyright_text`, `created_at`, `updated_at`) VALUES
 	(1, 'Desa Sempan', 'site-settings/LOGO SEMPAN.jpg', NULL, 'https://www.facebook.com/pemdes.sempan', 'https://www.instagram.com/pemdessempan/', NULL, NULL, NULL, 'pemerintahsempan@gmail.com', '0853-8169-2763', 'Jl. Sinar Raya RT 001 Dusun Sinar Raya Desa Sempan Kec.Pemali Kab.Bangka', '08:00 - 15:30 WIB', '08:00 - 11:00 WIB', 'Tutup', '2025', 'Desa Sempan. All Rights Reserved.', '2025-12-23 00:02:49', '2026-07-29 21:59:34');
@@ -456,9 +467,10 @@ DROP TABLE IF EXISTS `statistik_kependudukans`;
 CREATE TABLE IF NOT EXISTS `statistik_kependudukans` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `tahun` int NOT NULL DEFAULT '2026',
-  `kategori` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `label` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sub_label` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `kategori` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `label` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sub_label` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `extra_data` json DEFAULT NULL,
   `jumlah_laki` int NOT NULL DEFAULT '0',
   `jumlah_perempuan` int NOT NULL DEFAULT '0',
   `jumlah_total` int NOT NULL DEFAULT '0',
@@ -466,99 +478,356 @@ CREATE TABLE IF NOT EXISTS `statistik_kependudukans` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=82 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=90 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.statistik_kependudukans: ~80 rows (approximately)
+-- Dumping data for table desr8564_sempan.statistik_kependudukans:
 DELETE FROM `statistik_kependudukans`;
-INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES
-	(1, 2025, 'wilayah', 'Dusun Sinar Raya', '001, 002', 2047, 1847, 8, 1, '2026-07-29 22:38:08', '2026-08-04 19:37:37'),
-	(2, 2025, 'penduduk', 'Jumlah Penduduk Menurut Jenis Kelamin Tahun 2025', NULL, 2047, 1847, 3894, 1, '2026-08-04 19:34:09', '2026-08-04 19:36:21'),
-	(3, 2025, 'wilayah', 'Dusun Pusaka Jaya', '004, 007', 0, 0, 0, 2, '2026-08-04 19:38:23', '2026-08-04 19:38:23'),
-	(4, 2025, 'wilayah', 'Dusun Nek Gelong', '003, 005', 0, 0, 0, 3, '2026-08-04 19:39:07', '2026-08-04 19:39:07'),
-	(5, 2025, 'wilayah', 'Dusun Selendang Jaya', '006, 008', 0, 0, 0, 4, '2026-08-04 19:39:27', '2026-08-04 19:39:47'),
-	(6, 2026, 'penduduk', 'Jumlah Penduduk Menurut Jenis Kelamin Tahun 2026', NULL, 0, 0, 0, 0, '2026-08-04 20:06:01', '2026-08-04 20:06:01'),
-	(7, 2023, 'pendidikan', 'Tamat SD / Sederajat', NULL, 383, 440, 823, 1, '2026-08-04 20:13:15', '2026-08-04 20:26:33'),
-	(8, 2023, 'pendidikan', 'Tamat SMP / Sederajat', NULL, 211, 170, 381, 2, '2026-08-04 20:15:14', '2026-08-04 20:26:48'),
-	(9, 2023, 'pendidikan', 'Tamat SMA / Sederajat', NULL, 576, 392, 968, 3, '2026-08-04 20:15:52', '2026-08-04 20:27:07'),
-	(10, 2023, 'pendidikan', 'Tamat D-1 / Sederajat', NULL, 3, 1, 4, 4, '2026-08-04 20:16:17', '2026-08-04 20:27:25'),
-	(11, 2023, 'pendidikan', 'Tamat D-2 / Sederajat', NULL, 1, 7, 8, 5, '2026-08-04 20:16:41', '2026-08-04 20:27:37'),
-	(12, 2023, 'pendidikan', 'Tamat D-3 / Sederajat', NULL, 32, 32, 64, 5, '2026-08-04 20:16:58', '2026-08-04 20:28:28'),
-	(13, 2023, 'pendidikan', 'Tamat S-1 / Sederajat', NULL, 59, 74, 133, 6, '2026-08-04 20:17:21', '2026-08-04 20:27:59'),
-	(14, 2023, 'pendidikan', 'Tamat S-2 / Sederajat', NULL, 4, 1, 5, 7, '2026-08-04 20:17:43', '2026-08-04 20:28:43'),
-	(15, 2023, 'pendidikan', 'Tamat SLB A', NULL, 1, 0, 1, 8, '2026-08-04 20:18:02', '2026-08-04 20:29:00'),
-	(16, 2023, 'pekerjaan', 'PNS dan TNI/Polri', NULL, 0, 0, 82, 1, '2026-08-04 20:19:37', '2026-08-04 21:04:14'),
-	(17, 2023, 'pekerjaan', 'Swasta', NULL, 0, 0, 272, 2, '2026-08-04 20:19:49', '2026-08-04 21:04:40'),
-	(18, 2023, 'pekerjaan', 'Wiraswasta', NULL, 0, 0, 137, 3, '2026-08-04 20:20:03', '2026-08-04 21:04:54'),
-	(19, 2023, 'pekerjaan', 'Petani/Buruh Tani/Nelayan', NULL, 0, 0, 101, 4, '2026-08-04 20:20:33', '2026-08-04 21:05:06'),
-	(20, 2024, 'pekerjaan', 'PNS dan TNI/Polri', NULL, 0, 0, 82, 1, '2026-08-04 20:21:00', '2026-08-04 21:05:18'),
-	(21, 2024, 'pekerjaan', 'Swasta', NULL, 0, 0, 273, 2, '2026-08-04 20:21:20', '2026-08-04 21:05:33'),
-	(22, 2024, 'pekerjaan', 'Wiraswasta', NULL, 0, 0, 12, 3, '2026-08-04 20:21:39', '2026-08-04 21:05:45'),
-	(23, 2024, 'pekerjaan', 'Petani/Buruh Tani/Nelayan', NULL, 0, 0, 101, 4, '2026-08-04 20:21:58', '2026-08-04 21:05:57'),
-	(24, 2025, 'pekerjaan', 'PNS dan TNI/Polri', NULL, 0, 0, 82, 1, '2026-08-04 20:22:28', '2026-08-04 21:06:07'),
-	(25, 2025, 'pekerjaan', 'Swasta', NULL, 0, 0, 273, 2, '2026-08-04 20:22:40', '2026-08-04 21:06:20'),
-	(26, 2025, 'pekerjaan', 'Wiraswasta', NULL, 0, 0, 12, 3, '2026-08-04 20:22:52', '2026-08-04 21:06:32'),
-	(27, 2025, 'pekerjaan', 'Petani/Buruh Tani/Nelayan', NULL, 0, 0, 101, 4, '2026-08-04 20:24:33', '2026-08-04 21:06:47'),
-	(28, 2024, 'pendidikan', 'Tamat SD / Sederajat', NULL, 383, 440, 823, 1, '2026-08-04 20:29:48', '2026-08-04 20:29:48'),
-	(29, 2024, 'pendidikan', 'Tamat SMP / Sederajat', NULL, 211, 170, 381, 2, '2026-08-04 20:30:03', '2026-08-04 20:30:42'),
-	(30, 2024, 'pendidikan', 'Tamat SMA / Sederajat', NULL, 576, 392, 968, 3, '2026-08-04 20:30:23', '2026-08-04 20:31:17'),
-	(31, 2024, 'pendidikan', 'Tamat D-1 / Sederajat', NULL, 3, 1, 4, 4, '2026-08-04 20:31:44', '2026-08-04 20:32:00'),
-	(32, 2024, 'pendidikan', 'Tamat D-2 / Sederajat', NULL, 1, 7, 8, 5, '2026-08-04 20:32:30', '2026-08-04 20:32:30'),
-	(33, 2024, 'pendidikan', 'Tamat D-3 / Sederajat', NULL, 32, 32, 64, 6, '2026-08-04 20:33:02', '2026-08-04 20:33:02'),
-	(34, 2024, 'pendidikan', 'Tamat S-1 / Sederajat', NULL, 59, 74, 133, 7, '2026-08-04 20:33:46', '2026-08-04 20:33:46'),
-	(35, 2024, 'pendidikan', 'Tamat S-2 / Sederajat', NULL, 4, 1, 5, 8, '2026-08-04 20:34:36', '2026-08-04 20:34:36'),
-	(37, 2024, 'pendidikan', 'Tamat SLB A', NULL, 1, 0, 1, 10, '2026-08-04 20:35:21', '2026-08-04 20:35:21'),
-	(38, 2025, 'pendidikan', 'Tamat SD / Sederajat', NULL, 343, 166, 509, 1, '2026-08-04 20:35:42', '2026-08-04 20:35:42'),
-	(39, 2025, 'pendidikan', 'Tamat SMP / Sederajat', NULL, 213, 347, 560, 2, '2026-08-04 20:36:00', '2026-08-04 20:36:30'),
-	(40, 2025, 'pendidikan', 'Tamat SMA / Sederajat', NULL, 657, 430, 1087, 3, '2026-08-04 20:36:18', '2026-08-04 20:36:41'),
-	(41, 2025, 'pendidikan', 'Tamat D-1 / Sederajat', NULL, 5, 2, 7, 4, '2026-08-04 20:37:02', '2026-08-04 20:37:02'),
-	(42, 2025, 'pendidikan', 'Tamat D-2 / Sederajat', NULL, 2, 7, 9, 5, '2026-08-04 20:37:19', '2026-08-04 20:37:19'),
-	(43, 2025, 'pendidikan', 'Tamat D-3 / Sederajat', NULL, 29, 33, 62, 6, '2026-08-04 20:37:35', '2026-08-04 20:37:35'),
-	(44, 2025, 'pendidikan', 'Tamat S-1 / Sederajat', NULL, 77, 106, 183, 7, '2026-08-04 20:38:14', '2026-08-04 20:39:21'),
-	(45, 2025, 'pendidikan', 'Tamat S-2 / Sederajat', NULL, 4, 1, 5, 8, '2026-08-04 20:38:36', '2026-08-04 20:39:37'),
-	(46, 2025, 'pendidikan', 'Tamat SLB A', NULL, 1, 0, 1, 9, '2026-08-04 20:38:50', '2026-08-04 20:39:46'),
-	(47, 2023, 'agama', 'Katholik', NULL, 0, 0, 0, 3, '2026-08-04 20:42:44', '2026-08-04 20:43:28'),
-	(48, 2023, 'agama', 'Kristen', NULL, 0, 0, 0, 2, '2026-08-04 20:43:14', '2026-08-04 20:43:14'),
-	(49, 2023, 'agama', 'Hindu', NULL, 0, 0, 0, 4, '2026-08-04 20:45:59', '2026-08-04 20:45:59'),
-	(50, 2023, 'agama', 'Budha', NULL, 0, 0, 0, 5, '2026-08-04 20:46:09', '2026-08-04 20:46:09'),
-	(51, 2023, 'agama', 'Konghucu', NULL, 0, 0, 0, 6, '2026-08-04 20:46:24', '2026-08-04 20:46:24'),
-	(52, 2023, 'agama', 'Kepercayaan Kepada Tuhan Yang Maha Esa', NULL, 0, 0, 0, 7, '2026-08-04 20:47:21', '2026-08-04 20:47:21'),
-	(53, 2024, 'agama', 'Kristen', NULL, 0, 0, 0, 2, '2026-08-04 20:49:18', '2026-08-04 20:49:18'),
-	(54, 2024, 'agama', 'Katholik', NULL, 0, 0, 0, 3, '2026-08-04 20:49:29', '2026-08-04 20:49:52'),
-	(55, 2024, 'agama', 'Hindu', NULL, 0, 0, 0, 4, '2026-08-04 20:50:22', '2026-08-04 20:50:22'),
-	(56, 2024, 'agama', 'Budha', NULL, 0, 0, 0, 5, '2026-08-04 20:50:35', '2026-08-04 20:50:35'),
-	(57, 2024, 'agama', 'Konghucu', NULL, 0, 0, 0, 6, '2026-08-04 20:50:51', '2026-08-04 20:50:51'),
-	(58, 2024, 'agama', 'Kepercayaan Kepada Tuhan Yang Maha Esa', NULL, 0, 0, 0, 7, '2026-08-04 20:51:18', '2026-08-04 20:51:18'),
-	(59, 2025, 'agama', 'Kristen', NULL, 0, 0, 4, 2, '2026-08-04 20:51:43', '2026-08-04 20:51:43'),
-	(60, 2025, 'agama', 'Katholik', NULL, 0, 0, 0, 3, '2026-08-04 20:52:01', '2026-08-04 20:52:01'),
-	(61, 2025, 'agama', 'Hindu', NULL, 0, 0, 0, 4, '2026-08-04 20:52:11', '2026-08-04 20:52:11'),
-	(62, 2025, 'agama', 'Budha', NULL, 0, 0, 0, 5, '2026-08-04 20:52:23', '2026-08-04 20:52:23'),
-	(63, 2025, 'agama', 'Konghucu', NULL, 0, 0, 0, 6, '2026-08-04 20:52:35', '2026-08-04 20:52:35'),
-	(64, 2026, 'agama', 'Kepercayaan Kepada Tuhan Yang Maha Esa', NULL, 0, 0, 0, 7, '2026-08-04 20:52:52', '2026-08-04 20:52:52'),
-	(65, 2023, 'agama', 'Islam', NULL, 0, 0, 3878, 1, '2026-08-04 20:53:35', '2026-08-04 20:53:35'),
-	(66, 2024, 'agama', 'Islam', NULL, 0, 0, 3861, 1, '2026-08-04 20:53:45', '2026-08-04 20:53:45'),
-	(67, 2025, 'agama', 'Islam', NULL, 0, 0, 3890, 1, '2026-08-04 20:54:00', '2026-08-04 20:54:00'),
-	(68, 2023, 'usia', '< 7 Tahun', NULL, 0, 0, 360, 1, '2026-08-04 20:54:53', '2026-08-04 20:54:53'),
-	(69, 2023, 'usia', '7 - 18 Tahun', NULL, 0, 0, 844, 2, '2026-08-04 20:55:14', '2026-08-04 20:55:14'),
-	(70, 2023, 'usia', '19 - 55 Tahun', NULL, 0, 0, 2221, 3, '2026-08-04 20:55:36', '2026-08-04 20:55:36'),
-	(71, 2023, 'usia', '>= 56 Tahun', NULL, 0, 0, 453, 4, '2026-08-04 20:55:58', '2026-08-04 20:55:58'),
-	(72, 2024, 'usia', '< 7 Tahun', NULL, 0, 0, 274, 1, '2026-08-04 20:56:15', '2026-08-04 20:56:15'),
-	(73, 2024, 'usia', '7 - 18 Tahun', NULL, 0, 0, 822, 2, '2026-08-04 20:56:29', '2026-08-04 20:56:29'),
-	(74, 2024, 'usia', '19 - 55 Tahun', NULL, 0, 0, 2269, 3, '2026-08-04 20:56:47', '2026-08-04 20:56:47'),
-	(75, 2024, 'usia', '>= 56 Tahun', NULL, 0, 0, 496, 4, '2026-08-04 20:57:04', '2026-08-04 20:57:04'),
-	(76, 2025, 'usia', '< 7 Tahun', NULL, 0, 0, 294, 1, '2026-08-04 20:57:17', '2026-08-04 20:57:17'),
-	(77, 2025, 'usia', '7 - 18 Tahun', NULL, 0, 0, 829, 2, '2026-08-04 20:57:31', '2026-08-04 20:57:31'),
-	(78, 2025, 'usia', '19 - 55 Tahun', NULL, 0, 0, 2287, 3, '2026-08-04 20:57:49', '2026-08-04 20:57:49'),
-	(79, 2025, 'usia', '>= 56 Tahun', NULL, 0, 0, 490, 4, '2026-08-04 20:58:10', '2026-08-04 20:58:10'),
-	(80, 2024, 'penduduk', 'Jumlah Penduduk Menurut Jenis Kelamin Tahun 2024', NULL, 2036, 1825, 3861, 1, '2026-08-04 21:00:18', '2026-08-04 21:01:30'),
-	(81, 2023, 'penduduk', 'Jumlah Penduduk Menurut Jenis Kelamin Tahun 2023', NULL, 2045, 1833, 3878, 1, '2026-08-04 21:00:52', '2026-08-04 21:01:52');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES
+	(168, 2025, 'jumlah_rt_per_dusun', 'DUSUN SINAR RAYA', NULL, '{\"dusun\": \"DUSUN SINAR RAYA\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_rt\": 2}', 0, 0, 2, 1, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(169, 2025, 'jumlah_rt_per_dusun', 'DUSUN PUSAKA JAYA', NULL, '{\"dusun\": \"DUSUN PUSAKA JAYA\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_rt\": 2}', 0, 0, 2, 2, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(170, 2025, 'jumlah_rt_per_dusun', 'DUSUN NEK GELONG', NULL, '{\"dusun\": \"DUSUN NEK GELONG\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_rt\": 2}', 0, 0, 2, 3, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(171, 2025, 'jumlah_rt_per_dusun', 'DUSUN SELENDANG JAYA', NULL, '{\"dusun\": \"DUSUN SELENDANG JAYA\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_rt\": 2}', 0, 0, 2, 4, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(172, 2025, 'jumlah_rt_per_dusun', 'Total', NULL, '{\"dusun\": \"Total\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_rt\": 8}', 0, 0, 8, 5, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(173, 2025, 'nama_rt_per_dusun', 'DUSUN SINAR RAYA', 'RT 01 DUSUN SINAR RAYA', '{\"rt\": \"RT 01 DUSUN SINAR RAYA\", \"dusun\": \"DUSUN SINAR RAYA\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 1, 1, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(174, 2025, 'nama_rt_per_dusun', 'DUSUN SINAR RAYA', 'RT 02 DUSUN SINAR RAYA', '{\"rt\": \"RT 02 DUSUN SINAR RAYA\", \"dusun\": \"DUSUN SINAR RAYA\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 1, 2, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(175, 2025, 'nama_rt_per_dusun', 'DUSUN PUSAKA JAYA', 'RT 04 DUSUN PUSAKA JAYA', '{\"rt\": \"RT 04 DUSUN PUSAKA JAYA\", \"dusun\": \"DUSUN PUSAKA JAYA\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 1, 3, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(176, 2025, 'nama_rt_per_dusun', 'DUSUN PUSAKA JAYA', 'TRANS HARAPAN INDAH', '{\"rt\": \"TRANS HARAPAN INDAH\", \"dusun\": \"DUSUN PUSAKA JAYA\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 1, 4, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(177, 2025, 'nama_rt_per_dusun', 'DUSUN NEK GELONG', 'RT 03 DUSUN NEK GELONG', '{\"rt\": \"RT 03 DUSUN NEK GELONG\", \"dusun\": \"DUSUN NEK GELONG\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 1, 5, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(178, 2025, 'nama_rt_per_dusun', 'DUSUN NEK GELONG', 'RT 05 DUSUN NEK GELONG', '{\"rt\": \"RT 05 DUSUN NEK GELONG\", \"dusun\": \"DUSUN NEK GELONG\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 1, 6, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(179, 2025, 'nama_rt_per_dusun', 'DUSUN SELENDANG JAYA', 'RT 06 DUSUN SELENDANG JAYA', '{\"rt\": \"RT 06 DUSUN SELENDANG JAYA\", \"dusun\": \"DUSUN SELENDANG JAYA\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 1, 7, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(180, 2025, 'nama_rt_per_dusun', 'DUSUN SELENDANG JAYA', 'RT 08 DUSUN SELENDANG JAYA', '{\"rt\": \"RT 08 DUSUN SELENDANG JAYA\", \"dusun\": \"DUSUN SELENDANG JAYA\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 1, 8, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(181, 2025, 'penggunaan_lahan', 'Luas pemukiman', NULL, '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 500, \"wilayah\": \"Luas pemukiman\"}', 0, 0, 500, 1, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(182, 2025, 'penggunaan_lahan', 'Luas persawahan', NULL, '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 0.4, \"wilayah\": \"Luas persawahan\"}', 0, 0, 0, 2, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(183, 2025, 'penggunaan_lahan', 'Luas perkebunan', NULL, '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 3850, \"wilayah\": \"Luas perkebunan\"}', 0, 0, 3850, 3, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(184, 2025, 'penggunaan_lahan', 'Luas kuburan', NULL, '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 2.5, \"wilayah\": \"Luas kuburan\"}', 0, 0, 3, 4, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(185, 2025, 'penggunaan_lahan', 'Luas pekarangan', NULL, '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 350, \"wilayah\": \"Luas pekarangan\"}', 0, 0, 350, 5, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(186, 2025, 'penggunaan_lahan', 'Luas taman', NULL, '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 0, \"wilayah\": \"Luas taman\"}', 0, 0, 0, 6, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(187, 2025, 'penggunaan_lahan', 'Perkantoran', NULL, '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 2.5, \"wilayah\": \"Perkantoran\"}', 0, 0, 3, 7, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(188, 2025, 'penggunaan_lahan', 'Luas prasarana umum lainnya', NULL, '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 16.5, \"wilayah\": \"Luas prasarana umum lainnya\"}', 0, 0, 17, 8, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(189, 2025, 'penggunaan_lahan', 'Total luas', NULL, '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 4721.9, \"wilayah\": \"Total luas\"}', 0, 0, 4722, 9, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(190, 2025, 'penduduk_jenis_kelamin', 'Laki-laki', NULL, '{\"0\": 2045, \"1\": 2036, \"2\": 2047, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jenis_kelamin\": \"Laki-laki\"}', 0, 0, 2047, 1, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(191, 2025, 'penduduk_jenis_kelamin', 'Perempuan', NULL, '{\"0\": 1833, \"1\": 1825, \"2\": 1847, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jenis_kelamin\": \"Perempuan\"}', 0, 0, 1847, 2, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(192, 2025, 'penduduk_jenis_kelamin', 'Total', NULL, '{\"0\": 3878, \"1\": 3861, \"2\": 3894, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jenis_kelamin\": \"Total\"}', 0, 0, 3894, 3, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(193, 2025, 'penduduk_interval_umur', '< 7 Tahun', NULL, '{\"0\": 360, \"1\": 274, \"2\": 294, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"interval_umur\": \"< 7 Tahun\"}', 0, 0, 294, 1, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(194, 2025, 'penduduk_interval_umur', '7-18 Tahun', NULL, '{\"0\": 844, \"1\": 822, \"2\": 829, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"interval_umur\": \"7-18 Tahun\"}', 0, 0, 829, 2, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(195, 2025, 'penduduk_interval_umur', '19-55 Tahun', NULL, '{\"0\": 2221, \"1\": 2269, \"2\": 2287, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"interval_umur\": \"19-55 Tahun\"}', 0, 0, 2287, 3, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(196, 2025, 'penduduk_interval_umur', '≥56 tahun', NULL, '{\"0\": 453, \"1\": 496, \"2\": 490, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"interval_umur\": \"≥56 tahun\"}', 0, 0, 490, 4, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(197, 2025, 'penduduk_interval_umur', 'Total', NULL, '{\"0\": 3878, \"1\": 3861, \"2\": 3894, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"interval_umur\": \"Total\"}', 0, 0, 3894, 5, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(198, 2025, 'penduduk_agama', 'Islam', NULL, '{\"0\": 3878, \"1\": 3861, \"2\": 3890, \"agama\": \"Islam\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 3890, 1, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(199, 2025, 'penduduk_agama', 'Kristen', NULL, '{\"0\": null, \"1\": null, \"2\": 4, \"agama\": \"Kristen\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 4, 2, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(200, 2025, 'penduduk_agama', 'Katholik', NULL, '{\"0\": null, \"1\": null, \"2\": null, \"agama\": \"Katholik\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 0, 3, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(201, 2025, 'penduduk_agama', 'Hindu', NULL, '{\"0\": null, \"1\": null, \"2\": null, \"agama\": \"Hindu\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 0, 4, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(202, 2025, 'penduduk_agama', 'Budha', NULL, '{\"0\": null, \"1\": null, \"2\": null, \"agama\": \"Budha\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 0, 5, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(203, 2025, 'penduduk_agama', 'Konghucu', NULL, '{\"0\": null, \"1\": null, \"2\": null, \"agama\": \"Konghucu\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 0, 6, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(204, 2025, 'penduduk_agama', 'Kepercayaan Kepada Tuhan YME', NULL, '{\"0\": null, \"1\": null, \"2\": null, \"agama\": \"Kepercayaan Kepada Tuhan YME\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 0, 7, '2026-08-12 10:01:26', '2026-08-12 10:01:26'),
+	(205, 2025, 'penduduk_agama', 'Total', NULL, '{\"0\": 3878, \"1\": 3861, \"2\": 3894, \"agama\": \"Total\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 3894, 8, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(206, 2025, 'angkatan_kerja', 'Laki-laki', NULL, '{\"jumlah\": 1458, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jenis_kelamin\": \"Laki-laki\"}', 0, 0, 1458, 1, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(207, 2025, 'angkatan_kerja', 'Perempuan', NULL, '{\"jumlah\": 1306, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jenis_kelamin\": \"Perempuan\"}', 0, 0, 1306, 2, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(208, 2025, 'status_pekerjaan_dusun', 'Tidak Bekerja (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 383, \"status\": \"Tidak Bekerja\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 383, 1, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(209, 2025, 'status_pekerjaan_dusun', 'Bekerja (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 393, \"status\": \"Bekerja\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 393, 2, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(210, 2025, 'status_perkawinan_dusun', 'Sudah/Pernah Menikah (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 425, \"status\": \"Sudah/Pernah Menikah\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 425, 1, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(211, 2025, 'status_perkawinan_dusun', 'Belum Menikah (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 524, \"status\": \"Belum Menikah\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 524, 2, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(212, 2025, 'kesejahteraan_keluarga', 'Keluarga Pra Sejahtera', NULL, '{\"0\": 90, \"1\": 90, \"2\": 90, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"kategori\": \"Keluarga Pra Sejahtera\"}', 0, 0, 90, 1, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(213, 2025, 'kesejahteraan_keluarga', 'Keluarga Sejahtera I', NULL, '{\"0\": 124, \"1\": 124, \"2\": 124, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"kategori\": \"Keluarga Sejahtera I\"}', 0, 0, 124, 2, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(214, 2025, 'kesejahteraan_keluarga', 'Keluarga Sejahtera II', NULL, '{\"0\": 530, \"1\": 530, \"2\": 530, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"kategori\": \"Keluarga Sejahtera II\"}', 0, 0, 530, 3, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(215, 2025, 'kesejahteraan_keluarga', 'Keluarga Sejahtera III', NULL, '{\"0\": 225, \"1\": 225, \"2\": 225, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"kategori\": \"Keluarga Sejahtera III\"}', 0, 0, 225, 4, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(216, 2025, 'kesejahteraan_keluarga', 'Keluarga Sejahtera III Plus', NULL, '{\"0\": 28, \"1\": 28, \"2\": 28, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"kategori\": \"Keluarga Sejahtera III Plus\"}', 0, 0, 28, 5, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(217, 2025, 'kesejahteraan_keluarga', 'Total', NULL, '{\"0\": 997, \"1\": 997, \"2\": 997, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"kategori\": \"Total\"}', 0, 0, 997, 6, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(218, 2025, 'tingkat_pendidikan', 'Tamat SD/sederajat', NULL, '{\"2023_L\": 383, \"2023_P\": 440, \"2024_L\": 383, \"2024_P\": 440, \"2025_L\": 343, \"2025_P\": 166, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"tingkat\": \"Tamat SD/sederajat\"}', 343, 166, 509, 1, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(219, 2025, 'tingkat_pendidikan', 'Tamat SMP/sederajat', NULL, '{\"2023_L\": 211, \"2023_P\": 170, \"2024_L\": 211, \"2024_P\": 170, \"2025_L\": 213, \"2025_P\": 347, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"tingkat\": \"Tamat SMP/sederajat\"}', 213, 347, 560, 2, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(220, 2025, 'tingkat_pendidikan', 'Tamat SMA/sederajat', NULL, '{\"2023_L\": 576, \"2023_P\": 392, \"2024_L\": 576, \"2024_P\": 392, \"2025_L\": 657, \"2025_P\": 430, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"tingkat\": \"Tamat SMA/sederajat\"}', 657, 430, 1087, 3, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(221, 2025, 'tingkat_pendidikan', 'Tamat D-1/sederajat', NULL, '{\"2023_L\": 3, \"2023_P\": 1, \"2024_L\": 3, \"2024_P\": 1, \"2025_L\": 5, \"2025_P\": 2, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"tingkat\": \"Tamat D-1/sederajat\"}', 5, 2, 7, 4, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(222, 2025, 'tingkat_pendidikan', 'Tamat D-2/sederajat', NULL, '{\"2023_L\": 1, \"2023_P\": 7, \"2024_L\": 1, \"2024_P\": 7, \"2025_L\": 2, \"2025_P\": 7, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"tingkat\": \"Tamat D-2/sederajat\"}', 2, 7, 9, 5, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(223, 2025, 'tingkat_pendidikan', 'Tamat D-3/sederajat', NULL, '{\"2023_L\": 32, \"2023_P\": 32, \"2024_L\": 32, \"2024_P\": 32, \"2025_L\": 29, \"2025_P\": 33, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"tingkat\": \"Tamat D-3/sederajat\"}', 29, 33, 62, 6, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(224, 2025, 'tingkat_pendidikan', 'Tamat S-1/sederajat', NULL, '{\"2023_L\": 59, \"2023_P\": 74, \"2024_L\": 59, \"2024_P\": 74, \"2025_L\": 77, \"2025_P\": 106, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"tingkat\": \"Tamat S-1/sederajat\"}', 77, 106, 183, 7, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(225, 2025, 'tingkat_pendidikan', 'Tamat S-2/sederajat', NULL, '{\"2023_L\": 4, \"2023_P\": 1, \"2024_L\": 4, \"2024_P\": 1, \"2025_L\": 4, \"2025_P\": 1, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"tingkat\": \"Tamat S-2/sederajat\"}', 4, 1, 5, 8, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(226, 2025, 'tingkat_pendidikan', 'Tamat SLB A', NULL, '{\"2023_L\": 1, \"2023_P\": 0, \"2024_L\": 1, \"2024_P\": 0, \"2025_L\": 1, \"2025_P\": 0, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"tingkat\": \"Tamat SLB A\"}', 1, 0, 1, 9, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(227, 2025, 'tingkat_pendidikan', 'Total', NULL, '{\"2023_L\": 1270, \"2023_P\": 1117, \"2024_L\": 1270, \"2024_P\": 1117, \"2025_L\": 1331, \"2025_P\": 1092, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"tingkat\": \"Total\"}', 1331, 1092, 2423, 10, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(228, 2025, 'sarana_pendidikan', 'Perpustakaan Desa', NULL, '{\"jumlah\": 1, \"sarana\": \"Perpustakaan Desa\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 1, 1, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(229, 2025, 'sarana_pendidikan', 'Gedung sekolah PAUD', NULL, '{\"jumlah\": 0, \"sarana\": \"Gedung sekolah PAUD\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 0, 2, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(230, 2025, 'sarana_pendidikan', 'Gedung sekolah TK', NULL, '{\"jumlah\": 1, \"sarana\": \"Gedung sekolah TK\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 1, 3, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(231, 2025, 'sarana_pendidikan', 'Gedung sekolah SD', NULL, '{\"jumlah\": 3, \"sarana\": \"Gedung sekolah SD\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 3, 4, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(232, 2025, 'sarana_pendidikan', 'Gedung sekolah SMP', NULL, '{\"jumlah\": 1, \"sarana\": \"Gedung sekolah SMP\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 1, 5, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(233, 2025, 'sarana_pendidikan', 'Gedung sekolah SMA', NULL, '{\"jumlah\": 0, \"sarana\": \"Gedung sekolah SMA\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 0, 6, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(234, 2025, 'sarana_pendidikan', 'Total', NULL, '{\"jumlah\": 6, \"sarana\": \"Total\", \"sumber\": \"Profil Desa Sempan Tahun 2025\"}', 0, 0, 6, 7, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(235, 2025, 'prasarana_kesehatan', 'Puskesmas pembantu', NULL, '{\"sarana\": \"Puskesmas pembantu\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_unit\": 1}', 0, 0, 1, 1, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(236, 2025, 'prasarana_kesehatan', 'Posyandu', NULL, '{\"sarana\": \"Posyandu\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_unit\": 2}', 0, 0, 2, 2, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(237, 2025, 'prasarana_kesehatan', 'Rumah Bersalin', NULL, '{\"sarana\": \"Rumah Bersalin\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_unit\": 2}', 0, 0, 2, 3, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(238, 2025, 'mata_pencaharian', 'PNS dan TNI/Polri', NULL, '{\"jumlah\": 82, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"pekerjaan\": \"PNS dan TNI/Polri\"}', 0, 0, 82, 1, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(239, 2025, 'mata_pencaharian', 'Swasta', NULL, '{\"jumlah\": 273, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"pekerjaan\": \"Swasta\"}', 0, 0, 273, 2, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(240, 2025, 'mata_pencaharian', 'Wiraswasta', NULL, '{\"jumlah\": 137, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"pekerjaan\": \"Wiraswasta\"}', 0, 0, 137, 3, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(241, 2025, 'mata_pencaharian', 'Petani/Buruh Tani/Nelayan', NULL, '{\"jumlah\": 101, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"pekerjaan\": \"Petani/Buruh Tani/Nelayan\"}', 0, 0, 101, 4, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(242, 2025, 'mata_pencaharian', 'Total', NULL, '{\"jumlah\": 593, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"pekerjaan\": \"Total\"}', 0, 0, 593, 5, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(243, 2025, 'sektor_usaha', 'Pertanian', NULL, '{\"sektor\": \"Pertanian\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_keluarga\": 650}', 0, 0, 650, 1, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(244, 2025, 'sektor_usaha', 'Perkebunan', NULL, '{\"sektor\": \"Perkebunan\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_keluarga\": 30}', 0, 0, 30, 2, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(245, 2025, 'sektor_usaha', 'Peternakan', NULL, '{\"sektor\": \"Peternakan\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_keluarga\": 5}', 0, 0, 5, 3, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(246, 2025, 'sektor_usaha', 'Perikanan', NULL, '{\"sektor\": \"Perikanan\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_keluarga\": 2}', 0, 0, 2, 4, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(247, 2025, 'sektor_usaha', 'Kerajinan', NULL, '{\"sektor\": \"Kerajinan\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_keluarga\": 5}', 0, 0, 5, 5, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(248, 2025, 'sektor_usaha', 'Pertambangan', NULL, '{\"sektor\": \"Pertambangan\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_keluarga\": 40}', 0, 0, 40, 6, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(249, 2025, 'sektor_usaha', 'Industri Kecil, menengah dan besar', NULL, '{\"sektor\": \"Industri Kecil, menengah dan besar\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_keluarga\": 30}', 0, 0, 30, 7, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(250, 2025, 'sektor_usaha', 'Jasa dan perdagangan', NULL, '{\"sektor\": \"Jasa dan perdagangan\", \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"jumlah_keluarga\": 50}', 0, 0, 50, 8, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(251, 2025, 'komoditas_tanaman_pangan', 'Cabe', 'Luas: 6.2 Ha, Prod: 1.3 Ton/Ha', '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 6.2, \"komoditas\": \"Cabe\", \"produktivitas_ton_ha\": 1.3}', 0, 0, 6, 1, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(252, 2025, 'komoditas_tanaman_pangan', 'Tomat', 'Luas: 0.4 Ha, Prod: 0.2 Ton/Ha', '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 0.4, \"komoditas\": \"Tomat\", \"produktivitas_ton_ha\": 0.2}', 0, 0, 0, 2, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(253, 2025, 'komoditas_tanaman_pangan', 'Terong', 'Luas: 3.7 Ha, Prod: 2 Ton/Ha', '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 3.7, \"komoditas\": \"Terong\", \"produktivitas_ton_ha\": 2}', 0, 0, 4, 3, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(254, 2025, 'komoditas_tanaman_pangan', 'Padi ladang', 'Luas: 5 Ha, Prod: 10 Ton/Ha', '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 5, \"komoditas\": \"Padi ladang\", \"produktivitas_ton_ha\": 10}', 0, 0, 5, 4, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(255, 2025, 'komoditas_tanaman_pangan', 'Ubi kayu', 'Luas: 4.5 Ha, Prod: 2 Ton/Ha', '{\"sumber\": \"Profil Desa Sempan Tahun 2025\", \"luas_ha\": 4.5, \"komoditas\": \"Ubi kayu\", \"produktivitas_ton_ha\": 2}', 0, 0, 5, 5, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(256, 2025, 'lembaga_kemasyarakatan', 'LPMD/LPMK', NULL, '{\"jumlah\": 1, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"lembaga\": \"LPMD/LPMK\"}', 0, 0, 1, 1, '2026-08-12 10:01:27', '2026-08-12 10:01:27'),
+	(257, 2025, 'lembaga_kemasyarakatan', 'PKK', NULL, '{\"jumlah\": 1, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"lembaga\": \"PKK\"}', 0, 0, 1, 2, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(258, 2025, 'lembaga_kemasyarakatan', 'Rukun Tetangga', NULL, '{\"jumlah\": 8, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"lembaga\": \"Rukun Tetangga\"}', 0, 0, 8, 3, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(259, 2025, 'lembaga_kemasyarakatan', 'Karang Taruna', NULL, '{\"jumlah\": 1, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"lembaga\": \"Karang Taruna\"}', 0, 0, 1, 4, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(260, 2025, 'lembaga_kemasyarakatan', 'Kelompok Tani/Nelayan', NULL, '{\"jumlah\": 20, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"lembaga\": \"Kelompok Tani/Nelayan\"}', 0, 0, 20, 5, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(261, 2025, 'lembaga_kemasyarakatan', 'Lembaga Adat', NULL, '{\"jumlah\": 1, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"lembaga\": \"Lembaga Adat\"}', 0, 0, 1, 6, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(262, 2025, 'lembaga_kemasyarakatan', 'Badan Usaha Milik Desa', NULL, '{\"jumlah\": 1, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"lembaga\": \"Badan Usaha Milik Desa\"}', 0, 0, 1, 7, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(263, 2025, 'lembaga_kemasyarakatan', 'Organisasi Keagamaan', NULL, '{\"jumlah\": 1, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"lembaga\": \"Organisasi Keagamaan\"}', 0, 0, 1, 8, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(264, 2025, 'lembaga_kemasyarakatan', 'Yayasan', NULL, '{\"jumlah\": 1, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"lembaga\": \"Yayasan\"}', 0, 0, 1, 9, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(265, 2025, 'prasarana_air_bersih_sanitasi', 'sumur pompa', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"sumur pompa\", \"jumlah_unit\": 186}', 0, 0, 186, 1, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(266, 2025, 'prasarana_air_bersih_sanitasi', 'sumur gali', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"sumur gali\", \"jumlah_unit\": 235}', 0, 0, 235, 2, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(267, 2025, 'prasarana_air_bersih_sanitasi', 'hidran umum', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"hidran umum\", \"jumlah_unit\": 2}', 0, 0, 2, 3, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(268, 2025, 'prasarana_air_bersih_sanitasi', 'PAH', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"PAH\", \"jumlah_unit\": 0}', 0, 0, 0, 4, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(269, 2025, 'prasarana_air_bersih_sanitasi', 'tangki air bersih', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"tangki air bersih\", \"jumlah_unit\": 3}', 0, 0, 3, 5, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(270, 2025, 'prasarana_air_bersih_sanitasi', 'embung', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"embung\", \"jumlah_unit\": 3}', 0, 0, 3, 6, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(271, 2025, 'prasarana_air_bersih_sanitasi', 'mata air', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"mata air\", \"jumlah_unit\": 0}', 0, 0, 0, 7, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(272, 2025, 'prasarana_air_bersih_sanitasi', 'bangunan pengolahan air bersih/air minum', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"bangunan pengolahan air bersih/air minum\", \"jumlah_unit\": 2}', 0, 0, 2, 8, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(273, 2025, 'prasarana_air_bersih_sanitasi', 'Saluran drainase/saluran pembuangan air limbah', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"Saluran drainase/saluran pembuangan air limbah\", \"jumlah_unit\": 1}', 0, 0, 1, 9, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(274, 2025, 'prasarana_air_bersih_sanitasi', 'MCK Umum', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"MCK Umum\", \"jumlah_unit\": 6}', 0, 0, 6, 10, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(275, 2025, 'prasarana_energi_penerangan', 'Listrik PLN', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"Listrik PLN\", \"jumlah_unit\": 1069}', 0, 0, 1069, 1, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(276, 2025, 'prasarana_energi_penerangan', 'Diesel umum', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"Diesel umum\", \"jumlah_unit\": null}', 0, 0, 0, 2, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(277, 2025, 'prasarana_energi_penerangan', 'Genset pribadi', NULL, '{\"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"prasarana\": \"Genset pribadi\", \"jumlah_unit\": 9}', 0, 0, 9, 3, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(278, 2025, 'status_hunian_dusun', 'Layak (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 22, \"status\": \"Layak\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 22, 1, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(279, 2025, 'status_hunian_dusun', 'Tidak Layak (Selendang Jaya)', 'Banyak disebabkan oleh bahan atap rumah yang masih asbes', '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 270, \"status\": \"Tidak Layak\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"catatan\": \"Banyak disebabkan oleh bahan atap rumah yang masih asbes\"}', 0, 0, 270, 2, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(280, 2025, 'status_kepemilikan_rumah_dusun', 'Milik Sendiri (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 273, \"status\": \"Milik Sendiri\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 273, 1, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(281, 2025, 'status_kepemilikan_rumah_dusun', 'Kontrak/Sewa (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Kontrak/Sewa\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 2, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(282, 2025, 'status_kepemilikan_rumah_dusun', 'Bebas Sewa (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 19, \"status\": \"Bebas Sewa\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 19, 3, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(283, 2025, 'status_kepemilikan_rumah_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Lainnya\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 4, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(284, 2025, 'bahan_atap_rumah_dusun', 'Beton (Selendang Jaya)', NULL, '{\"bahan\": \"Beton\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 6, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 6, 1, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(285, 2025, 'bahan_atap_rumah_dusun', 'Genteng (Selendang Jaya)', NULL, '{\"bahan\": \"Genteng\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 15, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 15, 2, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(286, 2025, 'bahan_atap_rumah_dusun', 'Seng (Selendang Jaya)', NULL, '{\"bahan\": \"Seng\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 1, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 1, 3, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(287, 2025, 'bahan_atap_rumah_dusun', 'Asbes (Selendang Jaya)', NULL, '{\"bahan\": \"Asbes\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 270, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 270, 4, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(288, 2025, 'bahan_atap_rumah_dusun', 'Bambu (Selendang Jaya)', NULL, '{\"bahan\": \"Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 5, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(289, 2025, 'bahan_atap_rumah_dusun', 'Kayu/Sirap (Selendang Jaya)', NULL, '{\"bahan\": \"Kayu/Sirap\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 6, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(290, 2025, 'bahan_atap_rumah_dusun', 'Jerami/Ijuk/Daun-daun/Rumbia (Selendang Jaya)', NULL, '{\"bahan\": \"Jerami/Ijuk/Daun-daun/Rumbia\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 7, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(291, 2025, 'bahan_atap_rumah_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"bahan\": \"Lainnya\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 8, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(292, 2025, 'bahan_dinding_rumah_dusun', 'Tembok (Selendang Jaya)', NULL, '{\"bahan\": \"Tembok\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 290, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 290, 1, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(293, 2025, 'bahan_dinding_rumah_dusun', 'Plesteran anyaman bambu/kawat (Selendang Jaya)', NULL, '{\"bahan\": \"Plesteran anyaman bambu/kawat\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 2, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(294, 2025, 'bahan_dinding_rumah_dusun', 'Kayu/papan/gipsum/GRC/calciboard (Selendang Jaya)', NULL, '{\"bahan\": \"Kayu/papan/gipsum/GRC/calciboard\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 2, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 2, 3, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(295, 2025, 'bahan_dinding_rumah_dusun', 'Anyaman Bambu (Selendang Jaya)', NULL, '{\"bahan\": \"Anyaman Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 4, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(296, 2025, 'bahan_dinding_rumah_dusun', 'Batang Kayu (Selendang Jaya)', NULL, '{\"bahan\": \"Batang Kayu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 5, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(297, 2025, 'bahan_dinding_rumah_dusun', 'Bambu (Selendang Jaya)', NULL, '{\"bahan\": \"Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 6, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(298, 2025, 'bahan_dinding_rumah_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"bahan\": \"Lainnya\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 7, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(299, 2025, 'bahan_lantai_rumah_dusun', 'Marmer/Granit (Selendang Jaya)', NULL, '{\"bahan\": \"Marmer/Granit\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 1, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(300, 2025, 'bahan_lantai_rumah_dusun', 'Keramik (Selendang Jaya)', NULL, '{\"bahan\": \"Keramik\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 224, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 224, 2, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(301, 2025, 'bahan_lantai_rumah_dusun', 'Parket/Vinil/Karpet (Selendang Jaya)', NULL, '{\"bahan\": \"Parket/Vinil/Karpet\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 3, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(302, 2025, 'bahan_lantai_rumah_dusun', 'Ubin/Tegel/Teraso (Selendang Jaya)', NULL, '{\"bahan\": \"Ubin/Tegel/Teraso\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 4, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(303, 2025, 'bahan_lantai_rumah_dusun', 'Kayu/Papan (Selendang Jaya)', NULL, '{\"bahan\": \"Kayu/Papan\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 5, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(304, 2025, 'bahan_lantai_rumah_dusun', 'Semen/Bata Merah (Selendang Jaya)', NULL, '{\"bahan\": \"Semen/Bata Merah\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 68, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 68, 6, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(305, 2025, 'bahan_lantai_rumah_dusun', 'Bambu (Selendang Jaya)', NULL, '{\"bahan\": \"Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 7, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(306, 2025, 'bahan_lantai_rumah_dusun', 'Tanah (Selendang Jaya)', NULL, '{\"bahan\": \"Tanah\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 8, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(307, 2025, 'bahan_lantai_rumah_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"bahan\": \"Lainnya\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 9, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(308, 2025, 'sumber_air_minum_dusun', 'Air kemasan bermerk (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 1, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(309, 2025, 'sumber_air_minum_dusun', 'Air isi ulang (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 283, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 283, 2, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(310, 2025, 'sumber_air_minum_dusun', 'Leding (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 3, '2026-08-12 10:01:28', '2026-08-12 10:01:28'),
+	(311, 2025, 'sumber_air_minum_dusun', 'Sumur bor/pompa (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 2, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 2, 4, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(312, 2025, 'sumber_air_minum_dusun', 'Sumur terlindungi (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 7, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 7, 5, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(313, 2025, 'sumber_air_minum_dusun', 'Sumur tak terlindungi (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 6, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(314, 2025, 'sumber_air_minum_dusun', 'Mata air terlindungi (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 7, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(315, 2025, 'sumber_air_minum_dusun', 'Mata air tak terlindungi (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 8, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(316, 2025, 'sumber_air_minum_dusun', 'Air permukaan (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 9, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(317, 2025, 'sumber_air_minum_dusun', 'Air hujan (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 10, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(318, 2025, 'sumber_air_minum_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 11, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(319, 2025, 'ketersediaan_jamban_dusun', 'Ada, digunakan oleh anggota keluarga dalam satu rumah (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 292, \"status\": \"Ada, digunakan oleh anggota keluarga dalam satu rumah\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 292, 1, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(320, 2025, 'ketersediaan_jamban_dusun', 'Ada, digunakan bersama oleh anggota keluarga dari beberapa rumah (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, digunakan bersama oleh anggota keluarga dari beberapa rumah\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 2, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(321, 2025, 'ketersediaan_jamban_dusun', 'Ada, di MCK komunal (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, di MCK komunal\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 3, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(322, 2025, 'ketersediaan_jamban_dusun', 'Ada, di MCK umum/siapaun menggunakan (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, di MCK umum/siapaun menggunakan\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 4, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(323, 2025, 'ketersediaan_jamban_dusun', 'Ada, anggota keluarga tidak menggunakan (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, anggota keluarga tidak menggunakan\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 5, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(324, 2025, 'ketersediaan_jamban_dusun', 'Tidak ada (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Tidak ada\", \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\"}', 0, 0, 0, 6, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(325, 2025, 'fasilitas_toilet_dusun', 'Leher angsa (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 292, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"fasilitas\": \"Leher angsa\"}', 0, 0, 292, 1, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(326, 2025, 'fasilitas_toilet_dusun', 'Plengsengan dengan tutup (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"fasilitas\": \"Plengsengan dengan tutup\"}', 0, 0, 0, 2, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(327, 2025, 'fasilitas_toilet_dusun', 'Plengsengan tanpa tutup (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"fasilitas\": \"Plengsengan tanpa tutup\"}', 0, 0, 0, 3, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(328, 2025, 'fasilitas_toilet_dusun', 'Cemplung/cubluk (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"fasilitas\": \"Cemplung/cubluk\"}', 0, 0, 0, 4, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(329, 2025, 'fasilitas_pembuangan_tinja_dusun', 'Tangki septik (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 292, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"fasilitas\": \"Tangki septik\"}', 0, 0, 292, 1, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(330, 2025, 'fasilitas_pembuangan_tinja_dusun', 'IPAL (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"fasilitas\": \"IPAL\"}', 0, 0, 0, 2, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(331, 2025, 'fasilitas_pembuangan_tinja_dusun', 'Kolam/sawah/sungai/danau/laut (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"fasilitas\": \"Kolam/sawah/sungai/danau/laut\"}', 0, 0, 0, 3, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(332, 2025, 'fasilitas_pembuangan_tinja_dusun', 'Lubang tanah (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"fasilitas\": \"Lubang tanah\"}', 0, 0, 0, 4, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(333, 2025, 'fasilitas_pembuangan_tinja_dusun', 'Pantai/tanah lapang/kebun (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"fasilitas\": \"Pantai/tanah lapang/kebun\"}', 0, 0, 0, 5, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(334, 2025, 'fasilitas_pembuangan_tinja_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Pendataan Lengkap Perumahan Desa Sempan Tahun 2026\", \"fasilitas\": \"Lainnya\"}', 0, 0, 0, 6, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(335, 2024, 'jumlah_rt_per_dusun', 'DUSUN SINAR RAYA', NULL, '{\"0\": null, \"1\": null, \"2\": null, \"rt\": null, \"agama\": null, \"bahan\": null, \"dusun\": \"DUSUN SINAR RAYA\", \"2023_L\": null, \"2023_P\": null, \"2024_L\": null, \"2024_P\": null, \"2025_L\": null, \"2025_P\": null, \"jumlah\": null, \"sarana\": null, \"sektor\": null, \"status\": null, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"catatan\": null, \"lembaga\": null, \"luas_ha\": null, \"tingkat\": null, \"wilayah\": null, \"kategori\": null, \"fasilitas\": null, \"jumlah_rt\": 2, \"komoditas\": null, \"pekerjaan\": null, \"prasarana\": null, \"jumlah_unit\": null, \"interval_umur\": null, \"jenis_kelamin\": null, \"jumlah_keluarga\": null, \"produktivitas_ton_ha\": null}', 0, 0, 2, 1, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(336, 2024, 'jumlah_rt_per_dusun', 'DUSUN PUSAKA JAYA', NULL, '{\"0\": null, \"1\": null, \"2\": null, \"rt\": null, \"agama\": null, \"bahan\": null, \"dusun\": \"DUSUN PUSAKA JAYA\", \"2023_L\": null, \"2023_P\": null, \"2024_L\": null, \"2024_P\": null, \"2025_L\": null, \"2025_P\": null, \"jumlah\": null, \"sarana\": null, \"sektor\": null, \"status\": null, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"catatan\": null, \"lembaga\": null, \"luas_ha\": null, \"tingkat\": null, \"wilayah\": null, \"kategori\": null, \"fasilitas\": null, \"jumlah_rt\": 2, \"komoditas\": null, \"pekerjaan\": null, \"prasarana\": null, \"jumlah_unit\": null, \"interval_umur\": null, \"jenis_kelamin\": null, \"jumlah_keluarga\": null, \"produktivitas_ton_ha\": null}', 0, 0, 2, 2, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(337, 2024, 'jumlah_rt_per_dusun', 'DUSUN NEK GELONG', NULL, '{\"0\": null, \"1\": null, \"2\": null, \"rt\": null, \"agama\": null, \"bahan\": null, \"dusun\": \"DUSUN NEK GELONG\", \"2023_L\": null, \"2023_P\": null, \"2024_L\": null, \"2024_P\": null, \"2025_L\": null, \"2025_P\": null, \"jumlah\": null, \"sarana\": null, \"sektor\": null, \"status\": null, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"catatan\": null, \"lembaga\": null, \"luas_ha\": null, \"tingkat\": null, \"wilayah\": null, \"kategori\": null, \"fasilitas\": null, \"jumlah_rt\": 2, \"komoditas\": null, \"pekerjaan\": null, \"prasarana\": null, \"jumlah_unit\": null, \"interval_umur\": null, \"jenis_kelamin\": null, \"jumlah_keluarga\": null, \"produktivitas_ton_ha\": null}', 0, 0, 2, 3, '2026-08-12 10:01:29', '2026-08-12 10:01:29'),
+	(338, 2024, 'jumlah_rt_per_dusun', 'DUSUN SELENDANG JAYA', NULL, '{\"0\": null, \"1\": null, \"2\": null, \"rt\": null, \"agama\": null, \"bahan\": null, \"dusun\": \"DUSUN SELENDANG JAYA\", \"2023_L\": null, \"2023_P\": null, \"2024_L\": null, \"2024_P\": null, \"2025_L\": null, \"2025_P\": null, \"jumlah\": null, \"sarana\": null, \"sektor\": null, \"status\": null, \"sumber\": \"Profil Desa Sempan Tahun 2025\", \"catatan\": null, \"lembaga\": null, \"luas_ha\": null, \"tingkat\": null, \"wilayah\": null, \"kategori\": null, \"fasilitas\": null, \"jumlah_rt\": 1, \"komoditas\": null, \"pekerjaan\": null, \"prasarana\": null, \"jumlah_unit\": null, \"interval_umur\": null, \"jenis_kelamin\": null, \"jumlah_keluarga\": null, \"produktivitas_ton_ha\": null}', 0, 0, 1, 4, '2026-08-12 10:01:29', '2026-08-12 10:01:29');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (2, 2025, 'jumlah_rt_per_dusun', 'DUSUN PUSAKA JAYA', NULL, '{\"dusun\": \"DUSUN PUSAKA JAYA\", \"jumlah_rt\": 2}', 0, 0, 2, 2, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (3, 2025, 'jumlah_rt_per_dusun', 'DUSUN NEK GELONG', NULL, '{\"dusun\": \"DUSUN NEK GELONG\", \"jumlah_rt\": 2}', 0, 0, 2, 3, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (4, 2025, 'jumlah_rt_per_dusun', 'DUSUN SELENDANG JAYA', NULL, '{\"dusun\": \"DUSUN SELENDANG JAYA\", \"jumlah_rt\": 2}', 0, 0, 2, 4, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (5, 2025, 'jumlah_rt_per_dusun', 'Total', NULL, '{\"dusun\": \"Total\", \"jumlah_rt\": 8}', 0, 0, 8, 5, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (6, 2025, 'nama_rt_per_dusun', 'DUSUN SINAR RAYA', 'RT 01 DUSUN SINAR RAYA', '{\"rt\": \"RT 01 DUSUN SINAR RAYA\", \"dusun\": \"DUSUN SINAR RAYA\"}', 0, 0, 1, 1, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (7, 2025, 'nama_rt_per_dusun', 'DUSUN SINAR RAYA', 'RT 02 DUSUN SINAR RAYA', '{\"rt\": \"RT 02 DUSUN SINAR RAYA\", \"dusun\": \"DUSUN SINAR RAYA\"}', 0, 0, 1, 2, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (8, 2025, 'nama_rt_per_dusun', 'DUSUN PUSAKA JAYA', 'RT 04 DUSUN PUSAKA JAYA', '{\"rt\": \"RT 04 DUSUN PUSAKA JAYA\", \"dusun\": \"DUSUN PUSAKA JAYA\"}', 0, 0, 1, 3, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (9, 2025, 'nama_rt_per_dusun', 'DUSUN PUSAKA JAYA', 'TRANS HARAPAN INDAH', '{\"rt\": \"TRANS HARAPAN INDAH\", \"dusun\": \"DUSUN PUSAKA JAYA\"}', 0, 0, 1, 4, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (10, 2025, 'nama_rt_per_dusun', 'DUSUN NEK GELONG', 'RT 03 DUSUN NEK GELONG', '{\"rt\": \"RT 03 DUSUN NEK GELONG\", \"dusun\": \"DUSUN NEK GELONG\"}', 0, 0, 1, 5, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (11, 2025, 'nama_rt_per_dusun', 'DUSUN NEK GELONG', 'RT 05 DUSUN NEK GELONG', '{\"rt\": \"RT 05 DUSUN NEK GELONG\", \"dusun\": \"DUSUN NEK GELONG\"}', 0, 0, 1, 6, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (12, 2025, 'nama_rt_per_dusun', 'DUSUN SELENDANG JAYA', 'RT 06 DUSUN SELENDANG JAYA', '{\"rt\": \"RT 06 DUSUN SELENDANG JAYA\", \"dusun\": \"DUSUN SELENDANG JAYA\"}', 0, 0, 1, 7, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (13, 2025, 'nama_rt_per_dusun', 'DUSUN SELENDANG JAYA', 'RT 08 DUSUN SELENDANG JAYA', '{\"rt\": \"RT 08 DUSUN SELENDANG JAYA\", \"dusun\": \"DUSUN SELENDANG JAYA\"}', 0, 0, 1, 8, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (14, 2025, 'penggunaan_lahan', 'Luas pemukiman', NULL, '{\"luas_ha\": 500, \"wilayah\": \"Luas pemukiman\"}', 0, 0, 500, 1, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (15, 2025, 'penggunaan_lahan', 'Luas persawahan', NULL, '{\"luas_ha\": 0.4, \"wilayah\": \"Luas persawahan\"}', 0, 0, 0, 2, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (16, 2025, 'penggunaan_lahan', 'Luas perkebunan', NULL, '{\"luas_ha\": 3850, \"wilayah\": \"Luas perkebunan\"}', 0, 0, 3850, 3, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (17, 2025, 'penggunaan_lahan', 'Luas kuburan', NULL, '{\"luas_ha\": 2.5, \"wilayah\": \"Luas kuburan\"}', 0, 0, 3, 4, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (18, 2025, 'penggunaan_lahan', 'Luas pekarangan', NULL, '{\"luas_ha\": 350, \"wilayah\": \"Luas pekarangan\"}', 0, 0, 350, 5, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (19, 2025, 'penggunaan_lahan', 'Luas taman', NULL, '{\"luas_ha\": 0, \"wilayah\": \"Luas taman\"}', 0, 0, 0, 6, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (20, 2025, 'penggunaan_lahan', 'Perkantoran', NULL, '{\"luas_ha\": 2.5, \"wilayah\": \"Perkantoran\"}', 0, 0, 3, 7, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (21, 2025, 'penggunaan_lahan', 'Luas prasarana umum lainnya', NULL, '{\"luas_ha\": 16.5, \"wilayah\": \"Luas prasarana umum lainnya\"}', 0, 0, 17, 8, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (22, 2025, 'penggunaan_lahan', 'Total luas', NULL, '{\"luas_ha\": 4721.9, \"wilayah\": \"Total luas\"}', 0, 0, 4722, 9, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (23, 2025, 'penduduk_jenis_kelamin', 'Laki-laki', NULL, '{\"2023\": 2045, \"2024\": 2036, \"2025\": 2047, \"jenis_kelamin\": \"Laki-laki\"}', 0, 0, 2047, 1, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (24, 2025, 'penduduk_jenis_kelamin', 'Perempuan', NULL, '{\"2023\": 1833, \"2024\": 1825, \"2025\": 1847, \"jenis_kelamin\": \"Perempuan\"}', 0, 0, 1847, 2, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (25, 2025, 'penduduk_jenis_kelamin', 'Total', NULL, '{\"2023\": 3878, \"2024\": 3861, \"2025\": 3894, \"jenis_kelamin\": \"Total\"}', 0, 0, 3894, 3, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (26, 2025, 'penduduk_interval_umur', '< 7 Tahun', NULL, '{\"2023\": 360, \"2024\": 274, \"2025\": 294, \"interval_umur\": \"< 7 Tahun\"}', 0, 0, 294, 1, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (27, 2025, 'penduduk_interval_umur', '7-18 Tahun', NULL, '{\"2023\": 844, \"2024\": 822, \"2025\": 829, \"interval_umur\": \"7-18 Tahun\"}', 0, 0, 829, 2, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (28, 2025, 'penduduk_interval_umur', '19-55 Tahun', NULL, '{\"2023\": 2221, \"2024\": 2269, \"2025\": 2287, \"interval_umur\": \"19-55 Tahun\"}', 0, 0, 2287, 3, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (29, 2025, 'penduduk_interval_umur', '≥56 tahun', NULL, '{\"2023\": 453, \"2024\": 496, \"2025\": 490, \"interval_umur\": \"≥56 tahun\"}', 0, 0, 490, 4, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (30, 2025, 'penduduk_interval_umur', 'Total', NULL, '{\"2023\": 3878, \"2024\": 3861, \"2025\": 3894, \"interval_umur\": \"Total\"}', 0, 0, 3894, 5, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (31, 2025, 'penduduk_agama', 'Islam', NULL, '{\"2023\": 3878, \"2024\": 3861, \"2025\": 3890, \"agama\": \"Islam\"}', 0, 0, 3890, 1, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (32, 2025, 'penduduk_agama', 'Kristen', NULL, '{\"2023\": null, \"2024\": null, \"2025\": 4, \"agama\": \"Kristen\"}', 0, 0, 4, 2, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (33, 2025, 'penduduk_agama', 'Katholik', NULL, '{\"2023\": null, \"2024\": null, \"2025\": null, \"agama\": \"Katholik\"}', 0, 0, 0, 3, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (34, 2025, 'penduduk_agama', 'Hindu', NULL, '{\"2023\": null, \"2024\": null, \"2025\": null, \"agama\": \"Hindu\"}', 0, 0, 0, 4, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (35, 2025, 'penduduk_agama', 'Budha', NULL, '{\"2023\": null, \"2024\": null, \"2025\": null, \"agama\": \"Budha\"}', 0, 0, 0, 5, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (36, 2025, 'penduduk_agama', 'Konghucu', NULL, '{\"2023\": null, \"2024\": null, \"2025\": null, \"agama\": \"Konghucu\"}', 0, 0, 0, 6, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (37, 2025, 'penduduk_agama', 'Kepercayaan Kepada Tuhan YME', NULL, '{\"2023\": null, \"2024\": null, \"2025\": null, \"agama\": \"Kepercayaan Kepada Tuhan YME\"}', 0, 0, 0, 7, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (38, 2025, 'penduduk_agama', 'Total', NULL, '{\"2023\": 3878, \"2024\": 3861, \"2025\": 3894, \"agama\": \"Total\"}', 0, 0, 3894, 8, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (39, 2025, 'angkatan_kerja', 'Laki-laki', NULL, '{\"jumlah\": 1458, \"jenis_kelamin\": \"Laki-laki\"}', 0, 0, 1458, 1, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (40, 2025, 'angkatan_kerja', 'Perempuan', NULL, '{\"jumlah\": 1306, \"jenis_kelamin\": \"Perempuan\"}', 0, 0, 1306, 2, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (41, 2025, 'status_pekerjaan_dusun', 'Tidak Bekerja (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 383, \"status\": \"Tidak Bekerja\"}', 0, 0, 383, 1, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (42, 2025, 'status_pekerjaan_dusun', 'Bekerja (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 393, \"status\": \"Bekerja\"}', 0, 0, 393, 2, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (43, 2025, 'status_perkawinan_dusun', 'Sudah/Pernah Menikah (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 425, \"status\": \"Sudah/Pernah Menikah\"}', 0, 0, 425, 1, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (44, 2025, 'status_perkawinan_dusun', 'Belum Menikah (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 524, \"status\": \"Belum Menikah\"}', 0, 0, 524, 2, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (45, 2025, 'kesejahteraan_keluarga', 'Keluarga Pra Sejahtera', NULL, '{\"2023\": 90, \"2024\": 90, \"2025\": 90, \"kategori\": \"Keluarga Pra Sejahtera\"}', 0, 0, 90, 1, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (46, 2025, 'kesejahteraan_keluarga', 'Keluarga Sejahtera I', NULL, '{\"2023\": 124, \"2024\": 124, \"2025\": 124, \"kategori\": \"Keluarga Sejahtera I\"}', 0, 0, 124, 2, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (47, 2025, 'kesejahteraan_keluarga', 'Keluarga Sejahtera II', NULL, '{\"2023\": 530, \"2024\": 530, \"2025\": 530, \"kategori\": \"Keluarga Sejahtera II\"}', 0, 0, 530, 3, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (48, 2025, 'kesejahteraan_keluarga', 'Keluarga Sejahtera III', NULL, '{\"2023\": 225, \"2024\": 225, \"2025\": 225, \"kategori\": \"Keluarga Sejahtera III\"}', 0, 0, 225, 4, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (49, 2025, 'kesejahteraan_keluarga', 'Keluarga Sejahtera III Plus', NULL, '{\"2023\": 28, \"2024\": 28, \"2025\": 28, \"kategori\": \"Keluarga Sejahtera III Plus\"}', 0, 0, 28, 5, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (50, 2025, 'kesejahteraan_keluarga', 'Total', NULL, '{\"2023\": 997, \"2024\": 997, \"2025\": 997, \"kategori\": \"Total\"}', 0, 0, 997, 6, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (51, 2025, 'tingkat_pendidikan', 'Tamat SD/sederajat', NULL, '{\"2023_L\": 383, \"2023_P\": 440, \"2024_L\": 383, \"2024_P\": 440, \"2025_L\": 343, \"2025_P\": 166, \"tingkat\": \"Tamat SD/sederajat\"}', 343, 166, 509, 1, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (52, 2025, 'tingkat_pendidikan', 'Tamat SMP/sederajat', NULL, '{\"2023_L\": 211, \"2023_P\": 170, \"2024_L\": 211, \"2024_P\": 170, \"2025_L\": 213, \"2025_P\": 347, \"tingkat\": \"Tamat SMP/sederajat\"}', 213, 347, 560, 2, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (53, 2025, 'tingkat_pendidikan', 'Tamat SMA/sederajat', NULL, '{\"2023_L\": 576, \"2023_P\": 392, \"2024_L\": 576, \"2024_P\": 392, \"2025_L\": 657, \"2025_P\": 430, \"tingkat\": \"Tamat SMA/sederajat\"}', 657, 430, 1087, 3, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (54, 2025, 'tingkat_pendidikan', 'Tamat D-1/sederajat', NULL, '{\"2023_L\": 3, \"2023_P\": 1, \"2024_L\": 3, \"2024_P\": 1, \"2025_L\": 5, \"2025_P\": 2, \"tingkat\": \"Tamat D-1/sederajat\"}', 5, 2, 7, 4, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (55, 2025, 'tingkat_pendidikan', 'Tamat D-2/sederajat', NULL, '{\"2023_L\": 1, \"2023_P\": 7, \"2024_L\": 1, \"2024_P\": 7, \"2025_L\": 2, \"2025_P\": 7, \"tingkat\": \"Tamat D-2/sederajat\"}', 2, 7, 9, 5, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (56, 2025, 'tingkat_pendidikan', 'Tamat D-3/sederajat', NULL, '{\"2023_L\": 32, \"2023_P\": 32, \"2024_L\": 32, \"2024_P\": 32, \"2025_L\": 29, \"2025_P\": 33, \"tingkat\": \"Tamat D-3/sederajat\"}', 29, 33, 62, 6, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (57, 2025, 'tingkat_pendidikan', 'Tamat S-1/sederajat', NULL, '{\"2023_L\": 59, \"2023_P\": 74, \"2024_L\": 59, \"2024_P\": 74, \"2025_L\": 77, \"2025_P\": 106, \"tingkat\": \"Tamat S-1/sederajat\"}', 77, 106, 183, 7, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (58, 2025, 'tingkat_pendidikan', 'Tamat S-2/sederajat', NULL, '{\"2023_L\": 4, \"2023_P\": 1, \"2024_L\": 4, \"2024_P\": 1, \"2025_L\": 4, \"2025_P\": 1, \"tingkat\": \"Tamat S-2/sederajat\"}', 4, 1, 5, 8, '2026-08-12 08:52:54', '2026-08-12 08:52:54');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (59, 2025, 'tingkat_pendidikan', 'Tamat SLB A', NULL, '{\"2023_L\": 1, \"2023_P\": 0, \"2024_L\": 1, \"2024_P\": 0, \"2025_L\": 1, \"2025_P\": 0, \"tingkat\": \"Tamat SLB A\"}', 1, 0, 1, 9, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (60, 2025, 'tingkat_pendidikan', 'Total', NULL, '{\"2023_L\": 1270, \"2023_P\": 1117, \"2024_L\": 1270, \"2024_P\": 1117, \"2025_L\": 1331, \"2025_P\": 1092, \"tingkat\": \"Total\"}', 1331, 1092, 2423, 10, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (61, 2025, 'sarana_pendidikan', 'Perpustakaan Desa', NULL, '{\"jumlah\": 1, \"sarana\": \"Perpustakaan Desa\"}', 0, 0, 1, 1, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (62, 2025, 'sarana_pendidikan', 'Gedung sekolah PAUD', NULL, '{\"jumlah\": 0, \"sarana\": \"Gedung sekolah PAUD\"}', 0, 0, 0, 2, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (63, 2025, 'sarana_pendidikan', 'Gedung sekolah TK', NULL, '{\"jumlah\": 1, \"sarana\": \"Gedung sekolah TK\"}', 0, 0, 1, 3, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (64, 2025, 'sarana_pendidikan', 'Gedung sekolah SD', NULL, '{\"jumlah\": 3, \"sarana\": \"Gedung sekolah SD\"}', 0, 0, 3, 4, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (65, 2025, 'sarana_pendidikan', 'Gedung sekolah SMP', NULL, '{\"jumlah\": 1, \"sarana\": \"Gedung sekolah SMP\"}', 0, 0, 1, 5, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (66, 2025, 'sarana_pendidikan', 'Gedung sekolah SMA', NULL, '{\"jumlah\": 0, \"sarana\": \"Gedung sekolah SMA\"}', 0, 0, 0, 6, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (67, 2025, 'sarana_pendidikan', 'Total', NULL, '{\"jumlah\": 6, \"sarana\": \"Total\"}', 0, 0, 6, 7, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (68, 2025, 'prasarana_kesehatan', 'Puskesmas pembantu', NULL, '{\"sarana\": \"Puskesmas pembantu\", \"jumlah_unit\": 1}', 0, 0, 1, 1, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (69, 2025, 'prasarana_kesehatan', 'Posyandu', NULL, '{\"sarana\": \"Posyandu\", \"jumlah_unit\": 2}', 0, 0, 2, 2, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (70, 2025, 'prasarana_kesehatan', 'Rumah Bersalin', NULL, '{\"sarana\": \"Rumah Bersalin\", \"jumlah_unit\": 2}', 0, 0, 2, 3, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (71, 2025, 'mata_pencaharian', 'PNS dan TNI/Polri', NULL, '{\"jumlah\": 82, \"pekerjaan\": \"PNS dan TNI/Polri\"}', 0, 0, 82, 1, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (72, 2025, 'mata_pencaharian', 'Swasta', NULL, '{\"jumlah\": 273, \"pekerjaan\": \"Swasta\"}', 0, 0, 273, 2, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (73, 2025, 'mata_pencaharian', 'Wiraswasta', NULL, '{\"jumlah\": 137, \"pekerjaan\": \"Wiraswasta\"}', 0, 0, 137, 3, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (74, 2025, 'mata_pencaharian', 'Petani/Buruh Tani/Nelayan', NULL, '{\"jumlah\": 101, \"pekerjaan\": \"Petani/Buruh Tani/Nelayan\"}', 0, 0, 101, 4, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (75, 2025, 'mata_pencaharian', 'Total', NULL, '{\"jumlah\": 593, \"pekerjaan\": \"Total\"}', 0, 0, 593, 5, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (76, 2025, 'sektor_usaha', 'Pertanian', NULL, '{\"sektor\": \"Pertanian\", \"jumlah_keluarga\": 650}', 0, 0, 650, 1, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (77, 2025, 'sektor_usaha', 'Perkebunan', NULL, '{\"sektor\": \"Perkebunan\", \"jumlah_keluarga\": 30}', 0, 0, 30, 2, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (78, 2025, 'sektor_usaha', 'Peternakan', NULL, '{\"sektor\": \"Peternakan\", \"jumlah_keluarga\": 5}', 0, 0, 5, 3, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (79, 2025, 'sektor_usaha', 'Perikanan', NULL, '{\"sektor\": \"Perikanan\", \"jumlah_keluarga\": 2}', 0, 0, 2, 4, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (80, 2025, 'sektor_usaha', 'Kerajinan', NULL, '{\"sektor\": \"Kerajinan\", \"jumlah_keluarga\": 5}', 0, 0, 5, 5, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (81, 2025, 'sektor_usaha', 'Pertambangan', NULL, '{\"sektor\": \"Pertambangan\", \"jumlah_keluarga\": 40}', 0, 0, 40, 6, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (82, 2025, 'sektor_usaha', 'Industri Kecil, menengah dan besar', NULL, '{\"sektor\": \"Industri Kecil, menengah dan besar\", \"jumlah_keluarga\": 30}', 0, 0, 30, 7, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (83, 2025, 'sektor_usaha', 'Jasa dan perdagangan', NULL, '{\"sektor\": \"Jasa dan perdagangan\", \"jumlah_keluarga\": 50}', 0, 0, 50, 8, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (84, 2025, 'komoditas_tanaman_pangan', 'Cabe', 'Luas: 6.2 Ha, Prod: 1.3 Ton/Ha', '{\"luas_ha\": 6.2, \"komoditas\": \"Cabe\", \"produktivitas_ton_ha\": 1.3}', 0, 0, 6, 1, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (85, 2025, 'komoditas_tanaman_pangan', 'Tomat', 'Luas: 0.4 Ha, Prod: 0.2 Ton/Ha', '{\"luas_ha\": 0.4, \"komoditas\": \"Tomat\", \"produktivitas_ton_ha\": 0.2}', 0, 0, 0, 2, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (86, 2025, 'komoditas_tanaman_pangan', 'Terong', 'Luas: 3.7 Ha, Prod: 2 Ton/Ha', '{\"luas_ha\": 3.7, \"komoditas\": \"Terong\", \"produktivitas_ton_ha\": 2}', 0, 0, 4, 3, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (87, 2025, 'komoditas_tanaman_pangan', 'Padi ladang', 'Luas: 5 Ha, Prod: 10 Ton/Ha', '{\"luas_ha\": 5, \"komoditas\": \"Padi ladang\", \"produktivitas_ton_ha\": 10}', 0, 0, 5, 4, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (88, 2025, 'komoditas_tanaman_pangan', 'Ubi kayu', 'Luas: 4.5 Ha, Prod: 2 Ton/Ha', '{\"luas_ha\": 4.5, \"komoditas\": \"Ubi kayu\", \"produktivitas_ton_ha\": 2}', 0, 0, 5, 5, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (89, 2025, 'lembaga_kemasyarakatan', 'LPMD/LPMK', NULL, '{\"jumlah\": 1, \"lembaga\": \"LPMD/LPMK\"}', 0, 0, 1, 1, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (90, 2025, 'lembaga_kemasyarakatan', 'PKK', NULL, '{\"jumlah\": 1, \"lembaga\": \"PKK\"}', 0, 0, 1, 2, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (91, 2025, 'lembaga_kemasyarakatan', 'Rukun Tetangga', NULL, '{\"jumlah\": 8, \"lembaga\": \"Rukun Tetangga\"}', 0, 0, 8, 3, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (92, 2025, 'lembaga_kemasyarakatan', 'Karang Taruna', NULL, '{\"jumlah\": 1, \"lembaga\": \"Karang Taruna\"}', 0, 0, 1, 4, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (93, 2025, 'lembaga_kemasyarakatan', 'Kelompok Tani/Nelayan', NULL, '{\"jumlah\": 20, \"lembaga\": \"Kelompok Tani/Nelayan\"}', 0, 0, 20, 5, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (94, 2025, 'lembaga_kemasyarakatan', 'Lembaga Adat', NULL, '{\"jumlah\": 1, \"lembaga\": \"Lembaga Adat\"}', 0, 0, 1, 6, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (95, 2025, 'lembaga_kemasyarakatan', 'Badan Usaha Milik Desa', NULL, '{\"jumlah\": 1, \"lembaga\": \"Badan Usaha Milik Desa\"}', 0, 0, 1, 7, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (96, 2025, 'lembaga_kemasyarakatan', 'Organisasi Keagamaan', NULL, '{\"jumlah\": 1, \"lembaga\": \"Organisasi Keagamaan\"}', 0, 0, 1, 8, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (97, 2025, 'lembaga_kemasyarakatan', 'Yayasan', NULL, '{\"jumlah\": 1, \"lembaga\": \"Yayasan\"}', 0, 0, 1, 9, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (98, 2025, 'prasarana_air_bersih_sanitasi', 'sumur pompa', NULL, '{\"prasarana\": \"sumur pompa\", \"jumlah_unit\": 186}', 0, 0, 186, 1, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (99, 2025, 'prasarana_air_bersih_sanitasi', 'sumur gali', NULL, '{\"prasarana\": \"sumur gali\", \"jumlah_unit\": 235}', 0, 0, 235, 2, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (100, 2025, 'prasarana_air_bersih_sanitasi', 'hidran umum', NULL, '{\"prasarana\": \"hidran umum\", \"jumlah_unit\": 2}', 0, 0, 2, 3, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (101, 2025, 'prasarana_air_bersih_sanitasi', 'PAH', NULL, '{\"prasarana\": \"PAH\", \"jumlah_unit\": 0}', 0, 0, 0, 4, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (102, 2025, 'prasarana_air_bersih_sanitasi', 'tangki air bersih', NULL, '{\"prasarana\": \"tangki air bersih\", \"jumlah_unit\": 3}', 0, 0, 3, 5, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (103, 2025, 'prasarana_air_bersih_sanitasi', 'embung', NULL, '{\"prasarana\": \"embung\", \"jumlah_unit\": 3}', 0, 0, 3, 6, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (104, 2025, 'prasarana_air_bersih_sanitasi', 'mata air', NULL, '{\"prasarana\": \"mata air\", \"jumlah_unit\": 0}', 0, 0, 0, 7, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (105, 2025, 'prasarana_air_bersih_sanitasi', 'bangunan pengolahan air bersih/air minum', NULL, '{\"prasarana\": \"bangunan pengolahan air bersih/air minum\", \"jumlah_unit\": 2}', 0, 0, 2, 8, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (106, 2025, 'prasarana_air_bersih_sanitasi', 'Saluran drainase/saluran pembuangan air limbah', NULL, '{\"prasarana\": \"Saluran drainase/saluran pembuangan air limbah\", \"jumlah_unit\": 1}', 0, 0, 1, 9, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (107, 2025, 'prasarana_air_bersih_sanitasi', 'MCK Umum', NULL, '{\"prasarana\": \"MCK Umum\", \"jumlah_unit\": 6}', 0, 0, 6, 10, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (108, 2025, 'prasarana_energi_penerangan', 'Listrik PLN', NULL, '{\"prasarana\": \"Listrik PLN\", \"jumlah_unit\": 1069}', 0, 0, 1069, 1, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (109, 2025, 'prasarana_energi_penerangan', 'Diesel umum', NULL, '{\"prasarana\": \"Diesel umum\", \"jumlah_unit\": null}', 0, 0, 0, 2, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (110, 2025, 'prasarana_energi_penerangan', 'Genset pribadi', NULL, '{\"prasarana\": \"Genset pribadi\", \"jumlah_unit\": 9}', 0, 0, 9, 3, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (111, 2025, 'status_hunian_dusun', 'Layak (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 22, \"status\": \"Layak\"}', 0, 0, 22, 1, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (112, 2025, 'status_hunian_dusun', 'Tidak Layak (Selendang Jaya)', 'Banyak disebabkan oleh bahan atap rumah yang masih asbes', '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 270, \"status\": \"Tidak Layak\", \"catatan\": \"Banyak disebabkan oleh bahan atap rumah yang masih asbes\"}', 0, 0, 270, 2, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (113, 2025, 'status_kepemilikan_rumah_dusun', 'Milik Sendiri (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 273, \"status\": \"Milik Sendiri\"}', 0, 0, 273, 1, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (114, 2025, 'status_kepemilikan_rumah_dusun', 'Kontrak/Sewa (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Kontrak/Sewa\"}', 0, 0, 0, 2, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (115, 2025, 'status_kepemilikan_rumah_dusun', 'Bebas Sewa (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 19, \"status\": \"Bebas Sewa\"}', 0, 0, 19, 3, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (116, 2025, 'status_kepemilikan_rumah_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Lainnya\"}', 0, 0, 0, 4, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (117, 2025, 'bahan_atap_rumah_dusun', 'Beton (Selendang Jaya)', NULL, '{\"bahan\": \"Beton\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 6}', 0, 0, 6, 1, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (118, 2025, 'bahan_atap_rumah_dusun', 'Genteng (Selendang Jaya)', NULL, '{\"bahan\": \"Genteng\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 15}', 0, 0, 15, 2, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (119, 2025, 'bahan_atap_rumah_dusun', 'Seng (Selendang Jaya)', NULL, '{\"bahan\": \"Seng\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 1}', 0, 0, 1, 3, '2026-08-12 08:52:55', '2026-08-12 08:52:55');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (120, 2025, 'bahan_atap_rumah_dusun', 'Asbes (Selendang Jaya)', NULL, '{\"bahan\": \"Asbes\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 270}', 0, 0, 270, 4, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (121, 2025, 'bahan_atap_rumah_dusun', 'Bambu (Selendang Jaya)', NULL, '{\"bahan\": \"Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 5, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (122, 2025, 'bahan_atap_rumah_dusun', 'Kayu/Sirap (Selendang Jaya)', NULL, '{\"bahan\": \"Kayu/Sirap\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 6, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (123, 2025, 'bahan_atap_rumah_dusun', 'Jerami/Ijuk/Daun-daun/Rumbia (Selendang Jaya)', NULL, '{\"bahan\": \"Jerami/Ijuk/Daun-daun/Rumbia\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 7, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (124, 2025, 'bahan_atap_rumah_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"bahan\": \"Lainnya\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 8, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (125, 2025, 'bahan_dinding_rumah_dusun', 'Tembok (Selendang Jaya)', NULL, '{\"bahan\": \"Tembok\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 290}', 0, 0, 290, 1, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (126, 2025, 'bahan_dinding_rumah_dusun', 'Plesteran anyaman bambu/kawat (Selendang Jaya)', NULL, '{\"bahan\": \"Plesteran anyaman bambu/kawat\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 2, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (127, 2025, 'bahan_dinding_rumah_dusun', 'Kayu/papan/gipsum/GRC/calciboard (Selendang Jaya)', NULL, '{\"bahan\": \"Kayu/papan/gipsum/GRC/calciboard\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 2}', 0, 0, 2, 3, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (128, 2025, 'bahan_dinding_rumah_dusun', 'Anyaman Bambu (Selendang Jaya)', NULL, '{\"bahan\": \"Anyaman Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 4, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (129, 2025, 'bahan_dinding_rumah_dusun', 'Batang Kayu (Selendang Jaya)', NULL, '{\"bahan\": \"Batang Kayu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 5, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (130, 2025, 'bahan_dinding_rumah_dusun', 'Bambu (Selendang Jaya)', NULL, '{\"bahan\": \"Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 6, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (131, 2025, 'bahan_dinding_rumah_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"bahan\": \"Lainnya\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 7, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (132, 2025, 'bahan_lantai_rumah_dusun', 'Marmer/Granit (Selendang Jaya)', NULL, '{\"bahan\": \"Marmer/Granit\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 1, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (133, 2025, 'bahan_lantai_rumah_dusun', 'Keramik (Selendang Jaya)', NULL, '{\"bahan\": \"Keramik\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 224}', 0, 0, 224, 2, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (134, 2025, 'bahan_lantai_rumah_dusun', 'Parket/Vinil/Karpet (Selendang Jaya)', NULL, '{\"bahan\": \"Parket/Vinil/Karpet\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 3, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (135, 2025, 'bahan_lantai_rumah_dusun', 'Ubin/Tegel/Teraso (Selendang Jaya)', NULL, '{\"bahan\": \"Ubin/Tegel/Teraso\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 4, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (136, 2025, 'bahan_lantai_rumah_dusun', 'Kayu/Papan (Selendang Jaya)', NULL, '{\"bahan\": \"Kayu/Papan\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 5, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (137, 2025, 'bahan_lantai_rumah_dusun', 'Semen/Bata Merah (Selendang Jaya)', NULL, '{\"bahan\": \"Semen/Bata Merah\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 68}', 0, 0, 68, 6, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (138, 2025, 'bahan_lantai_rumah_dusun', 'Bambu (Selendang Jaya)', NULL, '{\"bahan\": \"Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 7, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (139, 2025, 'bahan_lantai_rumah_dusun', 'Tanah (Selendang Jaya)', NULL, '{\"bahan\": \"Tanah\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 8, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (140, 2025, 'bahan_lantai_rumah_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"bahan\": \"Lainnya\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}', 0, 0, 0, 9, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (141, 2025, 'sumber_air_minum_dusun', 'Air kemasan bermerk (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Air kemasan bermerk\"}', 0, 0, 0, 1, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (142, 2025, 'sumber_air_minum_dusun', 'Air isi ulang (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 283, \"sumber\": \"Air isi ulang\"}', 0, 0, 283, 2, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (143, 2025, 'sumber_air_minum_dusun', 'Leding (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Leding\"}', 0, 0, 0, 3, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (144, 2025, 'sumber_air_minum_dusun', 'Sumur bor/pompa (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 2, \"sumber\": \"Sumur bor/pompa\"}', 0, 0, 2, 4, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (145, 2025, 'sumber_air_minum_dusun', 'Sumur terlindungi (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 7, \"sumber\": \"Sumur terlindungi\"}', 0, 0, 7, 5, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (146, 2025, 'sumber_air_minum_dusun', 'Sumur tak terlindungi (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Sumur tak terlindungi\"}', 0, 0, 0, 6, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (147, 2025, 'sumber_air_minum_dusun', 'Mata air terlindungi (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Mata air terlindungi\"}', 0, 0, 0, 7, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (148, 2025, 'sumber_air_minum_dusun', 'Mata air tak terlindungi (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Mata air tak terlindungi\"}', 0, 0, 0, 8, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (149, 2025, 'sumber_air_minum_dusun', 'Air permukaan (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Air permukaan\"}', 0, 0, 0, 9, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (150, 2025, 'sumber_air_minum_dusun', 'Air hujan (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Air hujan\"}', 0, 0, 0, 10, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (151, 2025, 'sumber_air_minum_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Lainnya\"}', 0, 0, 0, 11, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (152, 2025, 'ketersediaan_jamban_dusun', 'Ada, digunakan oleh anggota keluarga dalam satu rumah (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 292, \"status\": \"Ada, digunakan oleh anggota keluarga dalam satu rumah\"}', 0, 0, 292, 1, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (153, 2025, 'ketersediaan_jamban_dusun', 'Ada, digunakan bersama oleh anggota keluarga dari beberapa rumah (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, digunakan bersama oleh anggota keluarga dari beberapa rumah\"}', 0, 0, 0, 2, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (154, 2025, 'ketersediaan_jamban_dusun', 'Ada, di MCK komunal (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, di MCK komunal\"}', 0, 0, 0, 3, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (155, 2025, 'ketersediaan_jamban_dusun', 'Ada, di MCK umum/siapaun menggunakan (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, di MCK umum/siapaun menggunakan\"}', 0, 0, 0, 4, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (156, 2025, 'ketersediaan_jamban_dusun', 'Ada, anggota keluarga tidak menggunakan (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, anggota keluarga tidak menggunakan\"}', 0, 0, 0, 5, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (157, 2025, 'ketersediaan_jamban_dusun', 'Tidak ada (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Tidak ada\"}', 0, 0, 0, 6, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (158, 2025, 'fasilitas_toilet_dusun', 'Leher angsa (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 292, \"fasilitas\": \"Leher angsa\"}', 0, 0, 292, 1, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (159, 2025, 'fasilitas_toilet_dusun', 'Plengsengan dengan tutup (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Plengsengan dengan tutup\"}', 0, 0, 0, 2, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (160, 2025, 'fasilitas_toilet_dusun', 'Plengsengan tanpa tutup (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Plengsengan tanpa tutup\"}', 0, 0, 0, 3, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (161, 2025, 'fasilitas_toilet_dusun', 'Cemplung/cubluk (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Cemplung/cubluk\"}', 0, 0, 0, 4, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (162, 2025, 'fasilitas_pembuangan_tinja_dusun', 'Tangki septik (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 292, \"fasilitas\": \"Tangki septik\"}', 0, 0, 292, 1, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (163, 2025, 'fasilitas_pembuangan_tinja_dusun', 'IPAL (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"IPAL\"}', 0, 0, 0, 2, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (164, 2025, 'fasilitas_pembuangan_tinja_dusun', 'Kolam/sawah/sungai/danau/laut (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Kolam/sawah/sungai/danau/laut\"}', 0, 0, 0, 3, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (165, 2025, 'fasilitas_pembuangan_tinja_dusun', 'Lubang tanah (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Lubang tanah\"}', 0, 0, 0, 4, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (166, 2025, 'fasilitas_pembuangan_tinja_dusun', 'Pantai/tanah lapang/kebun (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Pantai/tanah lapang/kebun\"}', 0, 0, 0, 5, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
+INSERT INTO `statistik_kependudukans` (`id`, `tahun`, `kategori`, `label`, `sub_label`, `extra_data`, `jumlah_laki`, `jumlah_perempuan`, `jumlah_total`, `order`, `created_at`, `updated_at`) VALUES (167, 2025, 'fasilitas_pembuangan_tinja_dusun', 'Lainnya (Selendang Jaya)', NULL, '{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Lainnya\"}', 0, 0, 0, 6, '2026-08-12 08:52:56', '2026-08-12 08:52:56');
 
 -- Dumping structure for table desr8564_sempan.statistik_kependudukan_files
 DROP TABLE IF EXISTS `statistik_kependudukan_files`;
 CREATE TABLE IF NOT EXISTS `statistik_kependudukan_files` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `tahun` int NOT NULL,
-  `kategori_slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `file_path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `kategori_slug` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `file_path` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
@@ -571,21 +840,21 @@ DELETE FROM `statistik_kependudukan_files`;
 DROP TABLE IF EXISTS `users`;
 CREATE TABLE IF NOT EXISTS `users` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `email_verified_at` timestamp NULL DEFAULT NULL,
-  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `two_factor_secret` text COLLATE utf8mb4_unicode_ci,
-  `two_factor_recovery_codes` text COLLATE utf8mb4_unicode_ci,
+  `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `two_factor_secret` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `two_factor_recovery_codes` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `two_factor_confirmed_at` timestamp NULL DEFAULT NULL,
-  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `remember_token` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.users: ~2 rows (approximately)
+-- Dumping data for table desr8564_sempan.users: ~0 rows (approximately)
 DELETE FROM `users`;
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `two_factor_secret`, `two_factor_recovery_codes`, `two_factor_confirmed_at`, `remember_token`, `created_at`, `updated_at`) VALUES
 	(1, 'admin', 'admin@mail.com', NULL, '$2y$12$ZESYg84xG6DS3ycMxddCXuMiomaQTZ5PfBsK3qMzFOFi5Wjtx8.xC', NULL, NULL, NULL, '2YhXzHVDG3bF7IPaTOZH8xraEULvkUhHbMHJImXcObnmLbqAwI2jnC2Vguqh', '2025-12-03 06:55:06', '2025-12-03 06:55:06'),
@@ -595,17 +864,17 @@ INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `tw
 DROP TABLE IF EXISTS `village_boundaries`;
 CREATE TABLE IF NOT EXISTS `village_boundaries` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `north` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `east` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `south` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `west` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `north` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `east` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `south` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `west` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.village_boundaries: ~1 rows (approximately)
+-- Dumping data for table desr8564_sempan.village_boundaries: ~0 rows (approximately)
 DELETE FROM `village_boundaries`;
 INSERT INTO `village_boundaries` (`id`, `north`, `east`, `south`, `west`, `is_active`, `created_at`, `updated_at`) VALUES
 	(1, 'Desa Air Duren', 'Desa Kimak, Jada Bahrin', 'Desa Kayu Besi', 'Desa Mabat', 1, '2025-12-15 19:46:34', '2025-12-27 23:03:33');
@@ -614,15 +883,15 @@ INSERT INTO `village_boundaries` (`id`, `north`, `east`, `south`, `west`, `is_ac
 DROP TABLE IF EXISTS `village_histories`;
 CREATE TABLE IF NOT EXISTS `village_histories` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `quote` text COLLATE utf8mb4_unicode_ci,
+  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `quote` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.village_histories: ~1 rows (approximately)
+-- Dumping data for table desr8564_sempan.village_histories: ~0 rows (approximately)
 DELETE FROM `village_histories`;
 INSERT INTO `village_histories` (`id`, `content`, `quote`, `is_active`, `created_at`, `updated_at`) VALUES
 	(1, '<p>Desa Sempan memiliki sejarah panjang yang berakar dari tradisi gotong royong masyarakatnya. Berawal dari pemukiman kecil para petani lada dan karet, desa ini tumbuh menjadi komunitas yang solid.</p><p>Nama "Sempan" konon diambil dari nama pohon besar yang dulu banyak tumbuh di wilayah ini dan menjadi tempat berteduh para musafir. Seiring berjalannya waktu, wilayah ini berkembang menjadi desa yang mandiri dengan tetap memegang teguh adat istiadat leluhur.</p><p>Hingga saat ini, Desa Sempan terus berbenah dan membangun, menyesuaikan diri dengan kemajuan zaman tanpa melupakan jati dirinya sebagai desa yang agamis dan berbudaya.</p>', 'Jasmerah: Jangan Sekali-kali Meninggalkan Sejarah', 1, '2025-12-15 19:46:34', '2025-12-15 19:46:34');
@@ -631,7 +900,7 @@ INSERT INTO `village_histories` (`id`, `content`, `quote`, `is_active`, `created
 DROP TABLE IF EXISTS `village_missions`;
 CREATE TABLE IF NOT EXISTS `village_missions` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `mission` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mission` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `order` int NOT NULL DEFAULT '0',
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` timestamp NULL DEFAULT NULL,
@@ -642,7 +911,7 @@ CREATE TABLE IF NOT EXISTS `village_missions` (
   CONSTRAINT `village_missions_village_vision_id_foreign` FOREIGN KEY (`village_vision_id`) REFERENCES `village_visions` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.village_missions: ~5 rows (approximately)
+-- Dumping data for table desr8564_sempan.village_missions: ~0 rows (approximately)
 DELETE FROM `village_missions`;
 INSERT INTO `village_missions` (`id`, `mission`, `order`, `is_active`, `created_at`, `updated_at`, `village_vision_id`) VALUES
 	(1, 'Mewujudkan pemerintahan desa yang jujur, transparan, dan akuntabel.', 1, 1, '2025-12-15 19:46:34', '2025-12-15 19:46:34', 1),
@@ -655,11 +924,11 @@ INSERT INTO `village_missions` (`id`, `mission`, `order`, `is_active`, `created_
 DROP TABLE IF EXISTS `village_officials`;
 CREATE TABLE IF NOT EXISTS `village_officials` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `position` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `position_type` enum('head','secretary','staff') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'staff',
-  `description` text COLLATE utf8mb4_unicode_ci,
-  `photo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `position` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `position_type` enum('head','secretary','staff') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'staff',
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `photo` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `order` int NOT NULL DEFAULT '0',
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` timestamp NULL DEFAULT NULL,
@@ -667,7 +936,7 @@ CREATE TABLE IF NOT EXISTS `village_officials` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.village_officials: ~13 rows (approximately)
+-- Dumping data for table desr8564_sempan.village_officials: ~0 rows (approximately)
 DELETE FROM `village_officials`;
 INSERT INTO `village_officials` (`id`, `name`, `position`, `position_type`, `description`, `photo`, `order`, `is_active`, `created_at`, `updated_at`) VALUES
 	(1, 'SASTRAWAN', 'Kepala Desa', 'head', 'VISI\nMewujudkan Pemerintahan Desa yang bertanggung jawab, kreatif, transparan, berkarya indah, maju dan aman. (Bangkit Beriman)\n\nMISI\n1.	    Membentuk tata kelola Pemerintahan Desa yang disiplin dan profesional.\n2.	Menjalin sinergi / kerjasama antar instansi diluar desa maupun lembaga-lembaga, serta komunitas-komunitas bertujuan dalam pembangunan di Desa Sempan.\n3.	Memperkuat fungsi, LPM, FKPM, Kampung KB, Lembaga Adat, dll.\n4.	Menindak tegas perangkat desa yang melakukan penyimpangan dan pelanggaran peraturan perundang-undangan.\n5.	Mengembangkan Badan Usaha Milik Desa (BUMDES) sekaligus membuka lapangan pekerjaan bagi masyarakat.\n6.	Menjalankan program subsidi / bantuan bagi masyarakat secara adil dengan mengacu pada ketentuan kriteria dari pemerintahan dan basis desa ter-update.\n7.	Mengupayakan program penanggulangan dan pengelolaan sampah terpadu melalui program lingkungan hidup.\n8.	Mengadakan perbaikan dan normalisasi saluran air (selokan).\n9.	Mengadakan perbaikan serta membuka akses jalan baru menuju kebun milik masyarakat.\n10.	Mengupayakan sumber air bersih disetiap RT yang masih kesulitan air bersih.\n11.	Mendukung dan memfasilitasi pembentukan kelompok usaha bersama (KUBE) dibidang usaha budidaya, nelayan sungai, peternakan, pertanian, dan ekonomi kreatif.\n12.	Pemberdayaan dan pembinaan kepemudaan meliputi bidang kesehatan, olahraga, budaya, teknologi, melalui wadah karang taruna.\n13.	Membangkitakan semangat wirausaha dan membuka peluang usaha dikalangan pemuda/pemudi.\n14.	Mengadakan ruang komunikasi publik / dialog masyarakat dengan sistem keliling disetiap RT sebagai bentuk serapan informasi penguatan kapasitas serta tindak lanjut  \n         program kerja pemerintah desa.\n15.	Melegalitas aset lahan milik desa.\n16.	Meningkatkan pendapatan asli Desa.\n', 'village-officials/01KCDZY9TK91AGPKE1WM3Z44PH.jpg', 0, 1, '2025-12-14 01:34:25', '2025-12-17 21:02:19'),
@@ -688,22 +957,22 @@ INSERT INTO `village_officials` (`id`, `name`, `position`, `position_type`, `des
 DROP TABLE IF EXISTS `village_profiles`;
 CREATE TABLE IF NOT EXISTS `village_profiles` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `village_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `district` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `regency` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `province` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `postal_code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `area_size` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `village_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `district` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `regency` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `province` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `postal_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `area_size` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `num_hamlets` int NOT NULL,
   `num_rw` int NOT NULL,
   `num_rt` int NOT NULL,
-  `altitude` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `altitude` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.village_profiles: ~1 rows (approximately)
+-- Dumping data for table desr8564_sempan.village_profiles: ~0 rows (approximately)
 DELETE FROM `village_profiles`;
 INSERT INTO `village_profiles` (`id`, `village_name`, `district`, `regency`, `province`, `postal_code`, `area_size`, `num_hamlets`, `num_rw`, `num_rt`, `altitude`, `created_at`, `updated_at`) VALUES
 	(1, 'Desa Sempan', 'Kecamatan Pemali', 'Kabupaten Bangka', 'Kepulauan Bangka Belitung', '33255', '4.721,90  Ha', 4, 0, 8, '15 mdpl', '2025-12-15 19:46:34', '2025-12-27 23:02:26');
@@ -712,42 +981,52 @@ INSERT INTO `village_profiles` (`id`, `village_name`, `district`, `regency`, `pr
 DROP TABLE IF EXISTS `village_stats`;
 CREATE TABLE IF NOT EXISTS `village_stats` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `category` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `category` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `year` int DEFAULT NULL,
   `data` json DEFAULT NULL,
-  `file_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `file_path` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `village_stats_category_year_unique` (`category`,`year`)
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table desr8564_sempan.village_stats: ~17 rows (approximately)
+-- Dumping data for table desr8564_sempan.village_stats: (28 kategori, data lengkap dari Website.xlsx)
 DELETE FROM `village_stats`;
-INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES
-	(1, 'penduduk', 2025, '{"male_total": 2047, "female_total": 1847, "population_total": 3894}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(2, 'pekerjaan', 2025, '{"occ_pns": 82, "occ_petani": 101, "occ_lainnya": 273, "occ_wiraswasta": 12}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(3, 'pendidikan', 2025, '{"edu_d3": 78, "edu_s1": 183, "edu_sd": 509, "edu_sma": 1087, "edu_smp": 560, "edu_s2_s3": 5}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(4, 'agama', 2025, '{"religion_hindu": 0, "religion_islam": 3890, "religion_buddha": 0, "religion_katolik": 0, "religion_kristen": 4}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(5, 'usia', 2025, '{"age_0_14": 1123, "age_15_64": 2287, "age_65_plus": 490}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(6, 'penduduk', 2026, '{"male_total": 0, "female_total": 0, "population_total": 0}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(7, 'agama', 2026, '{"religion_hindu": 0, "religion_islam": 0, "religion_buddha": 0, "religion_katolik": 0, "religion_kristen": 0}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(8, 'pendidikan', 2023, '{"edu_d3": 76, "edu_s1": 133, "edu_sd": 823, "edu_sma": 968, "edu_smp": 381, "edu_s2_s3": 5}', 'village-stats-excel/01KZQTPCV9PVT54KHAHRA1674Q.xlsx', '2026-08-11 00:01:58', '2026-08-11 00:13:22'),
-	(9, 'pekerjaan', 2023, '{"occ_pns": 82, "occ_petani": 101, "occ_lainnya": 272, "occ_wiraswasta": 137}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(10, 'agama', 2023, '{"religion_hindu": 0, "religion_islam": 3878, "religion_buddha": 0, "religion_katolik": 0, "religion_kristen": 0}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(11, 'usia', 2023, '{"age_0_14": 1204, "age_15_64": 2221, "age_65_plus": 453}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(12, 'penduduk', 2023, '{"male_total": 2045, "female_total": 1833, "population_total": 3878}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(13, 'pekerjaan', 2024, '{"occ_pns": 82, "occ_petani": 101, "occ_lainnya": 273, "occ_wiraswasta": 12}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(14, 'pendidikan', 2024, '{"edu_d3": 76, "edu_s1": 133, "edu_sd": 823, "edu_sma": 968, "edu_smp": 381, "edu_s2_s3": 5}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(15, 'agama', 2024, '{"religion_hindu": 0, "religion_islam": 3861, "religion_buddha": 0, "religion_katolik": 0, "religion_kristen": 0}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(16, 'usia', 2024, '{"age_0_14": 1096, "age_15_64": 2269, "age_65_plus": 496}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58'),
-	(17, 'penduduk', 2024, '{"male_total": 2036, "female_total": 1825, "population_total": 3861}', NULL, '2026-08-11 00:01:58', '2026-08-11 00:01:58');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (1, 'jumlah_rt_per_dusun', 2025, '[{\"dusun\": \"DUSUN SINAR RAYA\", \"jumlah_rt\": 2}, {\"dusun\": \"DUSUN PUSAKA JAYA\", \"jumlah_rt\": 2}, {\"dusun\": \"DUSUN NEK GELONG\", \"jumlah_rt\": 2}, {\"dusun\": \"DUSUN SELENDANG JAYA\", \"jumlah_rt\": 2}, {\"dusun\": \"Total\", \"jumlah_rt\": 8}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (2, 'nama_rt_per_dusun', 2025, '[{\"rt\": \"RT 01 DUSUN SINAR RAYA\", \"dusun\": \"DUSUN SINAR RAYA\"}, {\"rt\": \"RT 02 DUSUN SINAR RAYA\", \"dusun\": \"DUSUN SINAR RAYA\"}, {\"rt\": \"RT 04 DUSUN PUSAKA JAYA\", \"dusun\": \"DUSUN PUSAKA JAYA\"}, {\"rt\": \"TRANS HARAPAN INDAH\", \"dusun\": \"DUSUN PUSAKA JAYA\"}, {\"rt\": \"RT 03 DUSUN NEK GELONG\", \"dusun\": \"DUSUN NEK GELONG\"}, {\"rt\": \"RT 05 DUSUN NEK GELONG\", \"dusun\": \"DUSUN NEK GELONG\"}, {\"rt\": \"RT 06 DUSUN SELENDANG JAYA\", \"dusun\": \"DUSUN SELENDANG JAYA\"}, {\"rt\": \"RT 08 DUSUN SELENDANG JAYA\", \"dusun\": \"DUSUN SELENDANG JAYA\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (3, 'penggunaan_lahan', 2025, '[{\"luas_ha\": 500, \"wilayah\": \"Luas pemukiman\"}, {\"luas_ha\": 0.4, \"wilayah\": \"Luas persawahan\"}, {\"luas_ha\": 3850, \"wilayah\": \"Luas perkebunan\"}, {\"luas_ha\": 2.5, \"wilayah\": \"Luas kuburan\"}, {\"luas_ha\": 350, \"wilayah\": \"Luas pekarangan\"}, {\"luas_ha\": 0, \"wilayah\": \"Luas taman\"}, {\"luas_ha\": 2.5, \"wilayah\": \"Perkantoran\"}, {\"luas_ha\": 16.5, \"wilayah\": \"Luas prasarana umum lainnya\"}, {\"luas_ha\": 4721.9, \"wilayah\": \"Total luas\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (4, 'penduduk_jenis_kelamin', 2025, '[{\"2023\": 2045, \"2024\": 2036, \"2025\": 2047, \"jenis_kelamin\": \"Laki-laki\"}, {\"2023\": 1833, \"2024\": 1825, \"2025\": 1847, \"jenis_kelamin\": \"Perempuan\"}, {\"2023\": 3878, \"2024\": 3861, \"2025\": 3894, \"jenis_kelamin\": \"Total\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (5, 'penduduk_interval_umur', 2025, '[{\"2023\": 360, \"2024\": 274, \"2025\": 294, \"interval_umur\": \"< 7 Tahun\"}, {\"2023\": 844, \"2024\": 822, \"2025\": 829, \"interval_umur\": \"7-18 Tahun\"}, {\"2023\": 2221, \"2024\": 2269, \"2025\": 2287, \"interval_umur\": \"19-55 Tahun\"}, {\"2023\": 453, \"2024\": 496, \"2025\": 490, \"interval_umur\": \"≥56 tahun\"}, {\"2023\": 3878, \"2024\": 3861, \"2025\": 3894, \"interval_umur\": \"Total\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (6, 'penduduk_agama', 2025, '[{\"2023\": 3878, \"2024\": 3861, \"2025\": 3890, \"agama\": \"Islam\"}, {\"2023\": null, \"2024\": null, \"2025\": 4, \"agama\": \"Kristen\"}, {\"2023\": null, \"2024\": null, \"2025\": null, \"agama\": \"Katholik\"}, {\"2023\": null, \"2024\": null, \"2025\": null, \"agama\": \"Hindu\"}, {\"2023\": null, \"2024\": null, \"2025\": null, \"agama\": \"Budha\"}, {\"2023\": null, \"2024\": null, \"2025\": null, \"agama\": \"Konghucu\"}, {\"2023\": null, \"2024\": null, \"2025\": null, \"agama\": \"Kepercayaan Kepada Tuhan YME\"}, {\"2023\": 3878, \"2024\": 3861, \"2025\": 3894, \"agama\": \"Total\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (7, 'angkatan_kerja', 2025, '[{\"jumlah\": 1458, \"jenis_kelamin\": \"Laki-laki\"}, {\"jumlah\": 1306, \"jenis_kelamin\": \"Perempuan\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (8, 'status_pekerjaan_dusun', 2025, '[{\"dusun\": \"Selendang Jaya\", \"jumlah\": 383, \"status\": \"Tidak Bekerja\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 393, \"status\": \"Bekerja\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (9, 'status_perkawinan_dusun', 2025, '[{\"dusun\": \"Selendang Jaya\", \"jumlah\": 425, \"status\": \"Sudah/Pernah Menikah\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 524, \"status\": \"Belum Menikah\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (10, 'kesejahteraan_keluarga', 2025, '[{\"2023\": 90, \"2024\": 90, \"2025\": 90, \"kategori\": \"Keluarga Pra Sejahtera\"}, {\"2023\": 124, \"2024\": 124, \"2025\": 124, \"kategori\": \"Keluarga Sejahtera I\"}, {\"2023\": 530, \"2024\": 530, \"2025\": 530, \"kategori\": \"Keluarga Sejahtera II\"}, {\"2023\": 225, \"2024\": 225, \"2025\": 225, \"kategori\": \"Keluarga Sejahtera III\"}, {\"2023\": 28, \"2024\": 28, \"2025\": 28, \"kategori\": \"Keluarga Sejahtera III Plus\"}, {\"2023\": 997, \"2024\": 997, \"2025\": 997, \"kategori\": \"Total\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (11, 'tingkat_pendidikan', 2025, '[{\"2023_L\": 383, \"2023_P\": 440, \"2024_L\": 383, \"2024_P\": 440, \"2025_L\": 343, \"2025_P\": 166, \"tingkat\": \"Tamat SD/sederajat\"}, {\"2023_L\": 211, \"2023_P\": 170, \"2024_L\": 211, \"2024_P\": 170, \"2025_L\": 213, \"2025_P\": 347, \"tingkat\": \"Tamat SMP/sederajat\"}, {\"2023_L\": 576, \"2023_P\": 392, \"2024_L\": 576, \"2024_P\": 392, \"2025_L\": 657, \"2025_P\": 430, \"tingkat\": \"Tamat SMA/sederajat\"}, {\"2023_L\": 3, \"2023_P\": 1, \"2024_L\": 3, \"2024_P\": 1, \"2025_L\": 5, \"2025_P\": 2, \"tingkat\": \"Tamat D-1/sederajat\"}, {\"2023_L\": 1, \"2023_P\": 7, \"2024_L\": 1, \"2024_P\": 7, \"2025_L\": 2, \"2025_P\": 7, \"tingkat\": \"Tamat D-2/sederajat\"}, {\"2023_L\": 32, \"2023_P\": 32, \"2024_L\": 32, \"2024_P\": 32, \"2025_L\": 29, \"2025_P\": 33, \"tingkat\": \"Tamat D-3/sederajat\"}, {\"2023_L\": 59, \"2023_P\": 74, \"2024_L\": 59, \"2024_P\": 74, \"2025_L\": 77, \"2025_P\": 106, \"tingkat\": \"Tamat S-1/sederajat\"}, {\"2023_L\": 4, \"2023_P\": 1, \"2024_L\": 4, \"2024_P\": 1, \"2025_L\": 4, \"2025_P\": 1, \"tingkat\": \"Tamat S-2/sederajat\"}, {\"2023_L\": 1, \"2023_P\": 0, \"2024_L\": 1, \"2024_P\": 0, \"2025_L\": 1, \"2025_P\": 0, \"tingkat\": \"Tamat SLB A\"}, {\"2023_L\": 1270, \"2023_P\": 1117, \"2024_L\": 1270, \"2024_P\": 1117, \"2025_L\": 1331, \"2025_P\": 1092, \"tingkat\": \"Total\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (12, 'sarana_pendidikan', 2025, '[{\"jumlah\": 1, \"sarana\": \"Perpustakaan Desa\"}, {\"jumlah\": 0, \"sarana\": \"Gedung sekolah PAUD\"}, {\"jumlah\": 1, \"sarana\": \"Gedung sekolah TK\"}, {\"jumlah\": 3, \"sarana\": \"Gedung sekolah SD\"}, {\"jumlah\": 1, \"sarana\": \"Gedung sekolah SMP\"}, {\"jumlah\": 0, \"sarana\": \"Gedung sekolah SMA\"}, {\"jumlah\": 6, \"sarana\": \"Total\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (13, 'prasarana_kesehatan', 2025, '[{\"sarana\": \"Puskesmas pembantu\", \"jumlah_unit\": 1}, {\"sarana\": \"Posyandu\", \"jumlah_unit\": 2}, {\"sarana\": \"Rumah Bersalin\", \"jumlah_unit\": 2}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (14, 'mata_pencaharian', 2025, '[{\"jumlah\": 82, \"pekerjaan\": \"PNS dan TNI/Polri\"}, {\"jumlah\": 273, \"pekerjaan\": \"Swasta\"}, {\"jumlah\": 137, \"pekerjaan\": \"Wiraswasta\"}, {\"jumlah\": 101, \"pekerjaan\": \"Petani/Buruh Tani/Nelayan\"}, {\"jumlah\": 593, \"pekerjaan\": \"Total\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (15, 'sektor_usaha', 2025, '[{\"sektor\": \"Pertanian\", \"jumlah_keluarga\": 650}, {\"sektor\": \"Perkebunan\", \"jumlah_keluarga\": 30}, {\"sektor\": \"Peternakan\", \"jumlah_keluarga\": 5}, {\"sektor\": \"Perikanan\", \"jumlah_keluarga\": 2}, {\"sektor\": \"Kerajinan\", \"jumlah_keluarga\": 5}, {\"sektor\": \"Pertambangan\", \"jumlah_keluarga\": 40}, {\"sektor\": \"Industri Kecil, menengah dan besar\", \"jumlah_keluarga\": 30}, {\"sektor\": \"Jasa dan perdagangan\", \"jumlah_keluarga\": 50}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (16, 'komoditas_tanaman_pangan', 2025, '[{\"luas_ha\": 6.2, \"komoditas\": \"Cabe\", \"produktivitas_ton_ha\": 1.3}, {\"luas_ha\": 0.4, \"komoditas\": \"Tomat\", \"produktivitas_ton_ha\": 0.2}, {\"luas_ha\": 3.7, \"komoditas\": \"Terong\", \"produktivitas_ton_ha\": 2}, {\"luas_ha\": 5, \"komoditas\": \"Padi ladang\", \"produktivitas_ton_ha\": 10}, {\"luas_ha\": 4.5, \"komoditas\": \"Ubi kayu\", \"produktivitas_ton_ha\": 2}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (17, 'lembaga_kemasyarakatan', 2025, '[{\"jumlah\": 1, \"lembaga\": \"LPMD/LPMK\"}, {\"jumlah\": 1, \"lembaga\": \"PKK\"}, {\"jumlah\": 8, \"lembaga\": \"Rukun Tetangga\"}, {\"jumlah\": 1, \"lembaga\": \"Karang Taruna\"}, {\"jumlah\": 20, \"lembaga\": \"Kelompok Tani/Nelayan\"}, {\"jumlah\": 1, \"lembaga\": \"Lembaga Adat\"}, {\"jumlah\": 1, \"lembaga\": \"Badan Usaha Milik Desa\"}, {\"jumlah\": 1, \"lembaga\": \"Organisasi Keagamaan\"}, {\"jumlah\": 1, \"lembaga\": \"Yayasan\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (18, 'prasarana_air_bersih_sanitasi', 2025, '[{\"prasarana\": \"sumur pompa\", \"jumlah_unit\": 186}, {\"prasarana\": \"sumur gali\", \"jumlah_unit\": 235}, {\"prasarana\": \"hidran umum\", \"jumlah_unit\": 2}, {\"prasarana\": \"PAH\", \"jumlah_unit\": 0}, {\"prasarana\": \"tangki air bersih\", \"jumlah_unit\": 3}, {\"prasarana\": \"embung\", \"jumlah_unit\": 3}, {\"prasarana\": \"mata air\", \"jumlah_unit\": 0}, {\"prasarana\": \"bangunan pengolahan air bersih/air minum\", \"jumlah_unit\": 2}, {\"prasarana\": \"Saluran drainase/saluran pembuangan air limbah\", \"jumlah_unit\": 1}, {\"prasarana\": \"MCK Umum\", \"jumlah_unit\": 6}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (19, 'prasarana_energi_penerangan', 2025, '[{\"prasarana\": \"Listrik PLN\", \"jumlah_unit\": 1069}, {\"prasarana\": \"Diesel umum\", \"jumlah_unit\": null}, {\"prasarana\": \"Genset pribadi\", \"jumlah_unit\": 9}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (20, 'status_hunian_dusun', 2025, '[{\"dusun\": \"Selendang Jaya\", \"jumlah\": 22, \"status\": \"Layak\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 270, \"status\": \"Tidak Layak\", \"catatan\": \"Banyak disebabkan oleh bahan atap rumah yang masih asbes\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (21, 'status_kepemilikan_rumah_dusun', 2025, '[{\"dusun\": \"Selendang Jaya\", \"jumlah\": 273, \"status\": \"Milik Sendiri\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Kontrak/Sewa\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 19, \"status\": \"Bebas Sewa\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Lainnya\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (22, 'bahan_atap_rumah_dusun', 2025, '[{\"bahan\": \"Beton\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 6}, {\"bahan\": \"Genteng\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 15}, {\"bahan\": \"Seng\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 1}, {\"bahan\": \"Asbes\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 270}, {\"bahan\": \"Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Kayu/Sirap\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Jerami/Ijuk/Daun-daun/Rumbia\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Lainnya\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (23, 'bahan_dinding_rumah_dusun', 2025, '[{\"bahan\": \"Tembok\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 290}, {\"bahan\": \"Plesteran anyaman bambu/kawat\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Kayu/papan/gipsum/GRC/calciboard\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 2}, {\"bahan\": \"Anyaman Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Batang Kayu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Lainnya\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (24, 'bahan_lantai_rumah_dusun', 2025, '[{\"bahan\": \"Marmer/Granit\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Keramik\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 224}, {\"bahan\": \"Parket/Vinil/Karpet\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Ubin/Tegel/Teraso\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Kayu/Papan\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Semen/Bata Merah\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 68}, {\"bahan\": \"Bambu\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Tanah\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}, {\"bahan\": \"Lainnya\", \"dusun\": \"Selendang Jaya\", \"jumlah\": 0}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (25, 'sumber_air_minum_dusun', 2025, '[{\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Air kemasan bermerk\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 283, \"sumber\": \"Air isi ulang\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Leding\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 2, \"sumber\": \"Sumur bor/pompa\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 7, \"sumber\": \"Sumur terlindungi\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Sumur tak terlindungi\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Mata air terlindungi\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Mata air tak terlindungi\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Air permukaan\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Air hujan\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"sumber\": \"Lainnya\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (26, 'ketersediaan_jamban_dusun', 2025, '[{\"dusun\": \"Selendang Jaya\", \"jumlah\": 292, \"status\": \"Ada, digunakan oleh anggota keluarga dalam satu rumah\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, digunakan bersama oleh anggota keluarga dari beberapa rumah\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, di MCK komunal\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, di MCK umum/siapaun menggunakan\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Ada, anggota keluarga tidak menggunakan\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"status\": \"Tidak ada\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (27, 'fasilitas_toilet_dusun', 2025, '[{\"dusun\": \"Selendang Jaya\", \"jumlah\": 292, \"fasilitas\": \"Leher angsa\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Plengsengan dengan tutup\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Plengsengan tanpa tutup\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Cemplung/cubluk\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
+INSERT INTO `village_stats` (`id`, `category`, `year`, `data`, `file_path`, `created_at`, `updated_at`) VALUES (28, 'fasilitas_pembuangan_tinja_dusun', 2025, '[{\"dusun\": \"Selendang Jaya\", \"jumlah\": 292, \"fasilitas\": \"Tangki septik\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"IPAL\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Kolam/sawah/sungai/danau/laut\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Lubang tanah\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Pantai/tanah lapang/kebun\"}, {\"dusun\": \"Selendang Jaya\", \"jumlah\": 0, \"fasilitas\": \"Lainnya\"}]', NULL, '2026-08-12 00:00:00', '2026-08-12 00:00:00');
 
 -- Dumping structure for table desr8564_sempan.village_visions
 DROP TABLE IF EXISTS `village_visions`;
 CREATE TABLE IF NOT EXISTS `village_visions` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `vision` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `vision` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,

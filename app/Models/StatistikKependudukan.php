@@ -25,9 +25,9 @@ class StatistikKependudukan extends Model
 
     protected $casts = [
         'tahun' => 'integer',
-        'jumlah_laki' => 'integer',
-        'jumlah_perempuan' => 'integer',
-        'jumlah_total' => 'integer',
+        'jumlah_laki' => 'float',
+        'jumlah_perempuan' => 'float',
+        'jumlah_total' => 'float',
         'order' => 'integer',
         'extra_data' => 'array',
     ];

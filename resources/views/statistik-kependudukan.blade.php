@@ -183,7 +183,7 @@
                                         <div class="py-2 border-b border-slate-800/50 last:border-b-0">
                                             <div class="flex items-center justify-between">
                                                 <span class="text-sm font-medium text-slate-300 truncate mr-3">{{ $row->label }}</span>
-                                                <span class="text-sm font-semibold text-emerald-400 whitespace-nowrap tabular-nums">{{ number_format($row->jumlah_total) }}</span>
+                                                <span class="text-sm font-semibold text-emerald-400 whitespace-nowrap tabular-nums">{{ (floor($row->jumlah_total) == $row->jumlah_total) ? number_format($row->jumlah_total, 0, ',', '.') : number_format($row->jumlah_total, 2, ',', '.') }}</span>
                                             </div>
 
                                             @if($key === 'wilayah')
@@ -204,8 +204,8 @@
                                                 @endif
                                             @elseif(($row->jumlah_laki ?? 0) > 0 || ($row->jumlah_perempuan ?? 0) > 0)
                                                 <div class="flex items-center gap-3 mt-1 text-xs text-slate-400">
-                                                    <span><strong class="text-blue-400">Laki-Laki:</strong> {{ number_format($row->jumlah_laki ?? 0) }}</span>
-                                                    <span><strong class="text-pink-400">Perempuan:</strong> {{ number_format($row->jumlah_perempuan ?? 0) }}</span>
+                                                    <span><strong class="text-blue-400">Laki-Laki:</strong> {{ (floor($row->jumlah_laki) == $row->jumlah_laki) ? number_format($row->jumlah_laki, 0, ',', '.') : number_format($row->jumlah_laki, 2, ',', '.') }}</span>
+                                                    <span><strong class="text-pink-400">Perempuan:</strong> {{ (floor($row->jumlah_perempuan) == $row->jumlah_perempuan) ? number_format($row->jumlah_perempuan, 0, ',', '.') : number_format($row->jumlah_perempuan, 2, ',', '.') }}</span>
                                                 </div>
                                             @endif
                                         </div>
@@ -369,6 +369,7 @@
             let grandTotal = 0;
             let totalL = 0;
             let totalP = 0;
+            const formatNum = (val) => Number(val).toLocaleString('id-ID', { maximumFractionDigits: 2 });
             items.forEach((item, i) => {
                 html += '<tr class="hover:bg-slate-800/30">';
                 html += '<td class="px-4 py-2.5 text-center text-slate-500">' + (i + 1) + '</td>';
@@ -378,12 +379,12 @@
                     html += '<td class="px-4 py-2.5 text-center text-slate-300">' + (item.rw_list || '-') + '</td>';
                 } else {
                     if (hasGender) {
-                        html += '<td class="px-4 py-2.5 text-center text-blue-400">' + Number(item.jumlah_laki).toLocaleString('id-ID') + '</td>';
-                        html += '<td class="px-4 py-2.5 text-center text-pink-400">' + Number(item.jumlah_perempuan).toLocaleString('id-ID') + '</td>';
+                        html += '<td class="px-4 py-2.5 text-center text-blue-400">' + formatNum(item.jumlah_laki) + '</td>';
+                        html += '<td class="px-4 py-2.5 text-center text-pink-400">' + formatNum(item.jumlah_perempuan) + '</td>';
                         totalL += Number(item.jumlah_laki);
                         totalP += Number(item.jumlah_perempuan);
                     }
-                    html += '<td class="px-4 py-2.5 text-center text-emerald-400 font-bold">' + Number(item.jumlah_total).toLocaleString('id-ID') + '</td>';
+                    html += '<td class="px-4 py-2.5 text-center text-emerald-400 font-bold">' + formatNum(item.jumlah_total) + '</td>';
                 }
                 grandTotal += Number(item.jumlah_total);
                 html += '</tr>';
@@ -395,10 +396,10 @@
                 html += '<td class="px-4 py-3 text-center"></td>';
                 html += '<td class="px-4 py-3 text-white">Total</td>';
                 if (hasGender) {
-                    html += '<td class="px-4 py-3 text-center text-blue-400">' + totalL.toLocaleString('id-ID') + '</td>';
-                    html += '<td class="px-4 py-3 text-center text-pink-400">' + totalP.toLocaleString('id-ID') + '</td>';
+                    html += '<td class="px-4 py-3 text-center text-blue-400">' + formatNum(totalL) + '</td>';
+                    html += '<td class="px-4 py-3 text-center text-pink-400">' + formatNum(totalP) + '</td>';
                 }
-                html += '<td class="px-4 py-3 text-center text-emerald-400">' + grandTotal.toLocaleString('id-ID') + '</td>';
+                html += '<td class="px-4 py-3 text-center text-emerald-400">' + formatNum(grandTotal) + '</td>';
                 html += '</tr>';
             }
             

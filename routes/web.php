@@ -105,8 +105,6 @@ Route::get('/publikasi-desa-cantik', function (\Illuminate\Http\Request $request
 Route::redirect('/publikasi', '/publikasi-desa-cantik');
 
 Route::get('/statistik-kependudukan', function (\Illuminate\Http\Request $request) {
-    $currentTahun = (int) $request->get('tahun', 2026);
-
     $availableYears = \App\Models\StatistikKependudukan::select('tahun')
         ->distinct()
         ->orderBy('tahun', 'desc')
@@ -114,8 +112,11 @@ Route::get('/statistik-kependudukan', function (\Illuminate\Http\Request $reques
         ->toArray();
 
     if (empty($availableYears)) {
-        $availableYears = [2026, 2025, 2024];
+        $availableYears = [2025, 2024];
     }
+
+    $defaultYear = reset($availableYears) ?: 2025;
+    $currentTahun = (int) $request->get('tahun', $defaultYear);
 
     $allData = \App\Models\StatistikKependudukan::where('tahun', $currentTahun)
         ->orderBy('order')
